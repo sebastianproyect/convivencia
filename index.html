@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alyson · Domina el Dret v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07071a;--s1:#0f0f26;--s2:#161630;--s3:#1e1e3d;
+  --b1:#252550;--b2:#32326a;
+  --pu:#8b5cf6;--pu2:#a78bfa;--pu3:#ddd6fe;
+  --go:#f59e0b;--go2:#fcd34d;
+  --ro:#f43f5e;--ro2:#fb7185;
+  --cy:#06b6d4;--cy2:#67e8f9;
+  --gr:#10b981;--gr2:#6ee7b7;
+  --or:#f97316;--or2:#fdba74;
+  --tx:#f0f0ff;--mu:#6b7db3;--mu2:#4a5580;
+  --r:14px;--rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{
+  font-family:'Cabinet Grotesk',sans-serif;
+  background:var(--bg);color:var(--tx);
+  min-height:100vh;overflow-x:hidden;
+  cursor:default;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 5% 5%,rgba(139,92,246,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 60% at 95% 95%,rgba(244,63,94,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(6,182,212,.04) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* ===== SCREENS ===== */
+.screen{display:none;position:relative;z-index:1;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.9rem;
+  border:none;border-radius:999px;padding:11px 24px;
+  cursor:pointer;transition:all .2s;letter-spacing:.01em;
+}
+.btn-pu{background:linear-gradient(135deg,var(--pu),var(--ro));color:#fff;}
+.btn-pu:hover{transform:translateY(-2px);filter:brightness(1.12);}
+.btn-go{background:linear-gradient(135deg,var(--go),var(--or));color:#1a0a00;}
+.btn-go:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.btn-cy{background:linear-gradient(135deg,var(--cy),var(--pu));color:#fff;}
+.btn-cy:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.btn-ghost{background:transparent;color:var(--mu);border:1px solid var(--b1);}
+.btn-ghost:hover{color:var(--tx);border-color:var(--b2);}
+.btn-sm{padding:8px 18px;font-size:.82rem;}
+.btn-xs{padding:6px 13px;font-size:.78rem;}
+.btn-full{width:100%;}
+
+/* ===== CARDS ===== */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);}
+.card2{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);}
+.card3{background:var(--s3);border:1px solid var(--b2);border-radius:var(--rs);}
+
+/* ===== TAGS ===== */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;}
+.tpu{background:rgba(139,92,246,.15);color:var(--pu2);border:1px solid rgba(139,92,246,.3);}
+.tgo{background:rgba(245,158,11,.12);color:var(--go2);border:1px solid rgba(245,158,11,.25);}
+.tro{background:rgba(244,63,94,.12);color:var(--ro2);border:1px solid rgba(244,63,94,.25);}
+.tcy{background:rgba(6,182,212,.12);color:var(--cy2);border:1px solid rgba(6,182,212,.25);}
+.tgr{background:rgba(16,185,129,.12);color:var(--gr2);border:1px solid rgba(16,185,129,.25);}
+.tor{background:rgba(249,115,22,.12);color:var(--or2);border:1px solid rgba(249,115,22,.25);}
+
+/* ===== PROGRESS ===== */
+.pbar{height:5px;background:var(--s3);border-radius:999px;overflow:hidden;}
+.pfill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pu),var(--ro));transition:width .5s ease;}
+
+/* ===== HEADER ===== */
+.ghead{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  background:rgba(7,7,26,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--b1);
+  position:sticky;top:0;z-index:200;
+}
+.ghead-title{font-size:1rem;font-weight:800;}
+.chip{
+  display:flex;align-items:center;gap:5px;
+  background:var(--s2);border:1px solid var(--b1);
+  border-radius:999px;padding:5px 12px;font-size:.82rem;
+}
+.chip b{color:var(--go2);font-weight:800;}
+.back{display:flex;align-items:center;gap:5px;color:var(--mu);font-size:.82rem;cursor:pointer;background:none;border:none;transition:color .2s;}
+.back:hover{color:var(--tx);}
+
+/* ===== FEEDBACK ===== */
+.fb{min-height:26px;text-align:center;font-size:.9rem;font-weight:700;transition:all .2s;}
+.fgood{color:var(--gr2);}
+.fbad{color:var(--ro2);}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-16px);
+  background:var(--s2);border:1px solid var(--b2);
+  border-radius:var(--r);padding:11px 22px;font-size:.88rem;font-weight:700;
+  z-index:500;opacity:0;transition:all .28s;pointer-events:none;
+  max-width:320px;text-align:center;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.tgood{border-color:var(--gr);color:var(--gr2);}
+#toast.tbad{border-color:var(--ro);color:var(--ro2);}
+#toast.tinfo{border-color:var(--pu2);color:var(--pu3);}
+
+/* ===== CONFETTI ===== */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.cp{position:absolute;animation:cf linear forwards;}
+@keyframes cf{0%{transform:translateY(-10px) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(900deg);opacity:0;}}
+
+/* ===== ANIMATIONS ===== */
+@keyframes popIn{0%{transform:scale(.3);opacity:0;}65%{transform:scale(1.08);}100%{transform:scale(1);opacity:1;}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
+@keyframes slideUp{from{transform:translateY(18px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,0);}50%{box-shadow:0 0 20px 4px rgba(139,92,246,.3);}}
+.pop{animation:popIn .35s ease forwards;}
+.shake{animation:shake .35s ease;}
+.sup{animation:slideUp .4s ease forwards;}
+.stagger>*{opacity:0;animation:slideUp .4s ease forwards;}
+.stagger>*:nth-child(1){animation-delay:.04s}.stagger>*:nth-child(2){animation-delay:.09s}
+.stagger>*:nth-child(3){animation-delay:.14s}.stagger>*:nth-child(4){animation-delay:.19s}
+.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.29s}
+.stagger>*:nth-child(7){animation-delay:.34s}.stagger>*:nth-child(8){animation-delay:.39s}
+
+/* ============================================================
+   WELCOME
+   ============================================================ */
+#welcome{align-items:center;padding:0 14px 50px;}
+.w-hero{width:100%;max-width:500px;text-align:center;padding:40px 16px 24px;}
+.w-name{
+  font-size:clamp(2rem,9vw,3.6rem);font-weight:900;line-height:1.05;
+  background:linear-gradient(140deg,#fff 10%,var(--pu2) 50%,var(--ro2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:6px;
+}
+.w-sub{color:var(--mu);font-size:.95rem;margin-bottom:24px;}
+.w-max{width:100%;max-width:460px;}
+
+/* daily mission */
+.mission-box{
+  background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(244,63,94,.08));
+  border:1px solid rgba(139,92,246,.3);border-radius:var(--r);
+  padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;
+}
+.mission-icon{font-size:2rem;flex-shrink:0;}
+.mission-text strong{font-size:.95rem;display:block;margin-bottom:3px;}
+.mission-text span{font-size:.8rem;color:var(--mu);}
+.mission-bar{height:8px;background:var(--s3);border-radius:999px;overflow:hidden;margin-top:8px;}
+.mission-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pu),var(--go));transition:width .6s ease;}
+
+/* streak */
+.streak-row{display:flex;gap:10px;margin-bottom:16px;}
+.streak-card{
+  flex:1;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:14px;display:flex;align-items:center;gap:10px;
+}
+.sc-icon{font-size:1.6rem;}
+.sc-val{font-size:1.4rem;font-weight:900;line-height:1;}
+.sc-lbl{font-size:.72rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;}
+
+/* stats */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.stat3{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 10px;text-align:center;}
+.sv{font-size:1.6rem;font-weight:900;line-height:1.1;}
+.sl{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+
+/* spaced repetition alert */
+.sr-alert{
+  background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);
+  border-radius:var(--r);padding:14px 16px;margin-bottom:16px;
+  display:none;
+}
+.sr-alert.show{display:flex;align-items:flex-start;gap:10px;}
+.sr-alert-icon{font-size:1.4rem;flex-shrink:0;}
+.sr-alert-text strong{font-size:.88rem;display:block;margin-bottom:4px;color:var(--go2);}
+.sr-alert-text span{font-size:.78rem;color:var(--mu);}
+
+/* games grid */
+.games-section-title{
+  font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--mu);margin-bottom:12px;
+}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.game-tile{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:16px 14px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;
+}
+.game-tile::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;
+  background:radial-gradient(circle at 70% 30%,var(--pu-glow,rgba(139,92,246,.15)),transparent 65%);
+}
+.game-tile:hover::before{opacity:1;}
+.game-tile:hover{transform:translateY(-3px);border-color:var(--b2);}
+.game-tile.done{border-color:rgba(16,185,129,.3);}
+.game-tile.done::after{
+  content:'✓';position:absolute;top:8px;right:10px;
+  background:var(--gr);color:#000;font-size:.68rem;font-weight:900;
+  border-radius:999px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+  line-height:18px;text-align:center;
+}
+.gt-icon{font-size:1.8rem;margin-bottom:8px;}
+.gt-name{font-size:.88rem;font-weight:800;margin-bottom:3px;}
+.gt-desc{font-size:.72rem;color:var(--mu);line-height:1.3;}
+.gt-stars{font-size:.8rem;margin-top:6px;}
+.gt-score{font-size:.7rem;color:var(--mu);}
+
+/* summary link */
+.summary-link{
+  display:flex;align-items:center;gap:12px;
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:14px 16px;cursor:pointer;transition:all .2s;margin-bottom:10px;
+}
+.summary-link:hover{border-color:var(--cy);}
+
+/* ============================================================
+   DAILY CHALLENGE (mini test sorpresa)
+   ============================================================ */
+#daily{align-items:center;padding:20px 14px 40px;}
+.daily-inner{width:100%;max-width:520px;}
+.daily-header{text-align:center;margin-bottom:28px;}
+.daily-title{font-size:1.5rem;font-weight:900;margin-bottom:6px;}
+.daily-sub{font-size:.85rem;color:var(--mu);}
+.daily-q{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:22px;font-size:1rem;font-weight:600;text-align:center;
+  margin-bottom:18px;line-height:1.55;font-family:'Literata',serif;font-style:italic;
+}
+.daily-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.daily-opt{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);
+  padding:14px 12px;text-align:center;cursor:pointer;font-size:.86rem;
+  font-weight:600;line-height:1.4;transition:all .18s;
+}
+.daily-opt:hover:not(.dis){border-color:var(--pu2);background:rgba(139,92,246,.08);}
+.daily-opt.ok{border-color:var(--gr);background:rgba(16,185,129,.1);color:var(--gr2);}
+.daily-opt.no{border-color:var(--ro);background:rgba(244,63,94,.1);color:var(--ro2);}
+.daily-opt.dis{cursor:default;}
+.daily-exp{
+  background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);
+  border-radius:var(--rs);padding:12px 14px;font-size:.82rem;color:var(--mu);
+  line-height:1.55;display:none;margin-bottom:12px;
+}
+.daily-exp.show{display:block;}
+.daily-progress{
+  display:flex;align-items:center;gap:8px;margin-bottom:24px;
+}
+.dp-dot{width:10px;height:10px;border-radius:50%;background:var(--b2);transition:all .3s;}
+.dp-dot.done{background:var(--gr);}
+.dp-dot.cur{background:var(--pu2);animation:pulse 1s infinite;}
+
+/* ============================================================
+   FLASHCARDS with SRS
+   ============================================================ */
+#flashcards .game-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 14px 30px;}
+.fc-wrap{perspective:1400px;width:100%;max-width:540px;margin-bottom:16px;}
+.flashcard{
+  width:100%;min-height:220px;
+  position:relative;transform-style:preserve-3d;
+  cursor:pointer;transition:transform .55s cubic-bezier(.4,0,.2,1);border-radius:var(--r);
+}
+.flashcard.flip{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;inset:0;border-radius:var(--r);backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:26px 24px;text-align:center;
+}
+.fc-front{background:var(--s1);border:1px solid var(--b2);}
+.fc-back{background:linear-gradient(135deg,#120a2e,#081a2e);border:2px solid var(--pu);transform:rotateY(180deg);}
+.fc-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:12px;}
+.fc-q{font-family:'Literata',serif;font-size:1.1rem;font-weight:600;line-height:1.5;}
+.fc-a{font-size:.92rem;line-height:1.65;color:var(--cy2);}
+.fc-hint{font-size:.75rem;color:var(--mu);margin-top:14px;}
+.srs-buttons{display:flex;gap:10px;width:100%;max-width:540px;margin-bottom:12px;}
+.srs-btn{
+  flex:1;padding:12px;border-radius:var(--rs);border:1.5px solid;
+  font-size:.8rem;font-weight:700;cursor:pointer;transition:all .18s;background:transparent;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.srs-easy{border-color:var(--gr);color:var(--gr2);}
+.srs-easy:hover{background:rgba(16,185,129,.1);}
+.srs-ok{border-color:var(--go);color:var(--go2);}
+.srs-ok:hover{background:rgba(245,158,11,.1);}
+.srs-hard{border-color:var(--or);color:var(--or2);}
+.srs-hard:hover{background:rgba(249,115,22,.1);}
+.srs-again{border-color:var(--ro);color:var(--ro2);}
+.srs-again:hover{background:rgba(244,63,94,.1);}
+.srs-sublabel{font-size:.65rem;opacity:.7;}
+.fc-queue-info{font-size:.78rem;color:var(--mu);text-align:center;margin-bottom:12px;}
+.fc-dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+.fc-dot{width:7px;height:7px;border-radius:50%;background:var(--b2);transition:all .2s;}
+.fc-dot.s{background:var(--gr);}
+.fc-dot.cur{background:var(--pu2);transform:scale(1.4);}
+.fc-dot.r{background:var(--ro2);}
+
+/* ============================================================
+   SPEED QUIZ
+   ============================================================ */
+.sq-wrap{width:100%;max-width:560px;}
+.timer-ring{position:relative;width:80px;height:80px;flex-shrink:0;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:5;}
+.tr-bg{stroke:var(--s3);}
+.tr-p{stroke:var(--cy);transition:stroke-dashoffset .9s linear,stroke .3s;}
+.tnum{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:900;
+}
+.sq-qtext{
+  font-family:'Literata',serif;font-size:1.05rem;font-weight:600;
+  text-align:center;margin-bottom:18px;line-height:1.55;
+}
+.sq-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.sq-opt{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);
+  padding:15px 12px;text-align:center;cursor:pointer;font-size:.86rem;font-weight:600;
+  line-height:1.4;transition:all .18s;
+}
+.sq-opt:hover:not(.dis){border-color:var(--pu2);background:rgba(139,92,246,.08);}
+.sq-opt.ok{border-color:var(--gr);background:rgba(16,185,129,.1);color:var(--gr2);}
+.sq-opt.no{border-color:var(--ro);background:rgba(244,63,94,.1);color:var(--ro2);}
+.sq-opt.dis{cursor:default;}
+.sq-exp{
+  font-size:.8rem;color:var(--mu);background:var(--s2);border:1px solid var(--b1);
+  border-radius:var(--rs);padding:10px 13px;line-height:1.5;margin-top:10px;display:none;
+}
+.sq-exp.show{display:block;}
+.hearts{display:flex;gap:3px;}
+.heart{font-size:1rem;transition:all .3s;}
+.heart.lost{filter:grayscale(1) opacity(.25);transform:scale(.8);}
+
+/* ============================================================
+   TRUE/FALSE
+   ============================================================ */
+.tf-stmt{
+  background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);
+  padding:26px 20px;
+  font-family:'Literata',serif;font-size:1.05rem;font-weight:600;
+  text-align:center;line-height:1.6;margin-bottom:22px;
+}
+.tf-btns{display:flex;gap:12px;margin-bottom:14px;}
+.tf-btn{
+  flex:1;border:2px solid var(--b2);border-radius:var(--r);
+  padding:20px;text-align:center;cursor:pointer;
+  font-size:1.1rem;font-weight:900;transition:all .18s;background:var(--s2);
+}
+.tf-btn.t:hover{border-color:var(--gr);color:var(--gr2);background:rgba(16,185,129,.07);}
+.tf-btn.f:hover{border-color:var(--ro);color:var(--ro2);background:rgba(244,63,94,.07);}
+.tf-btn.ok{border-color:var(--gr);color:var(--gr2);background:rgba(16,185,129,.1);}
+.tf-btn.no{border-color:var(--ro);color:var(--ro2);background:rgba(244,63,94,.1);}
+.tf-btn.dis{cursor:default;}
+.tf-exp{
+  font-size:.8rem;color:var(--mu);background:var(--s2);border:1px solid var(--b1);
+  border-radius:var(--rs);padding:10px 13px;line-height:1.5;margin-bottom:12px;display:none;
+}
+.tf-exp.show{display:block;}
+
+/* ============================================================
+   FILL IN BLANK
+   ============================================================ */
+.fitb-card{
+  background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);
+  padding:24px 18px;font-size:1rem;text-align:center;line-height:2.2;margin-bottom:18px;
+}
+.fitb-blank{
+  background:transparent;border:none;border-bottom:2.5px solid var(--pu);
+  color:var(--pu2);font-size:.98rem;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;
+  padding:2px 8px;min-width:130px;text-align:center;outline:none;transition:border-color .2s;
+}
+.fitb-blank.ok{border-color:var(--gr);color:var(--gr2);}
+.fitb-blank.no{border-color:var(--ro);color:var(--ro2);}
+.fitb-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px;}
+.fitb-chip{
+  background:var(--s2);border:1px solid var(--b1);border-radius:8px;
+  padding:8px 15px;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .18s;
+}
+.fitb-chip:hover{border-color:var(--cy2);color:var(--cy2);}
+.fitb-chip.sel{border-color:var(--pu2);color:var(--pu2);background:rgba(139,92,246,.1);}
+.fitb-chip.used{opacity:.25;pointer-events:none;}
+
+/* ============================================================
+   WORD SCRAMBLE (new)
+   ============================================================ */
+.ws-instruction{font-size:.85rem;color:var(--mu);text-align:center;margin-bottom:16px;}
+.ws-definition{
+  background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);
+  padding:20px;font-size:.95rem;font-weight:600;text-align:center;
+  line-height:1.6;margin-bottom:20px;font-family:'Literata',serif;font-style:italic;color:var(--cy2);
+}
+.ws-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;min-height:52px;}
+.ws-slot{
+  min-width:38px;height:44px;
+  background:var(--s2);border:2px solid var(--b2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;font-weight:800;cursor:pointer;transition:all .15s;padding:0 8px;
+}
+.ws-slot.filled{border-color:var(--pu);color:var(--pu2);}
+.ws-slot.ok-slot{border-color:var(--gr);color:var(--gr2);background:rgba(16,185,129,.08);}
+.ws-slot.bad-slot{border-color:var(--ro);color:var(--ro2);}
+.ws-slot.empty-slot{border-style:dashed;}
+.ws-letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;}
+.ws-letter{
+  min-width:38px;height:44px;
+  background:var(--s3);border:1.5px solid var(--b2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;font-weight:800;cursor:pointer;transition:all .15s;padding:0 8px;
+}
+.ws-letter:hover{border-color:var(--pu2);background:rgba(139,92,246,.1);}
+.ws-letter.used{opacity:.25;pointer-events:none;}
+
+/* ============================================================
+   CASE STUDY (new)
+   ============================================================ */
+.case-scenario{
+  background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(139,92,246,.06));
+  border:1px solid rgba(6,182,212,.25);border-radius:var(--r);
+  padding:20px;margin-bottom:18px;font-size:.92rem;line-height:1.65;
+}
+.case-scenario strong{color:var(--cy2);}
+.case-question{font-size:.95rem;font-weight:700;text-align:center;margin-bottom:16px;color:var(--go2);}
+.case-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
+.case-opt{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);
+  padding:14px 16px;cursor:pointer;font-size:.86rem;font-weight:600;
+  line-height:1.4;transition:all .18s;
+}
+.case-opt:hover:not(.dis){border-color:var(--pu2);background:rgba(139,92,246,.07);}
+.case-opt.ok{border-color:var(--gr);background:rgba(16,185,129,.08);color:var(--gr2);}
+.case-opt.no{border-color:var(--ro);background:rgba(244,63,94,.08);color:var(--ro2);}
+.case-opt.dis{cursor:default;}
+.case-exp{
+  background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.2);
+  border-radius:var(--rs);padding:12px 14px;font-size:.82rem;color:var(--mu);
+  line-height:1.55;margin-bottom:12px;display:none;
+}
+.case-exp.show{display:block;}
+
+/* ============================================================
+   CONCEPT MAP (new)
+   ============================================================ */
+.cmap-instruction{font-size:.85rem;color:var(--mu);text-align:center;margin-bottom:16px;}
+.cmap-pairs{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.cmap-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;}
+.cmap-left{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);
+  padding:11px 13px;font-size:.82rem;font-weight:700;text-align:center;line-height:1.3;
+}
+.cmap-arrow{color:var(--mu);font-size:1.2rem;text-align:center;}
+.cmap-select{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);
+  padding:11px 10px;font-size:.8rem;font-weight:600;color:var(--tx);
+  outline:none;width:100%;cursor:pointer;transition:border-color .18s;
+  font-family:'Cabinet Grotesk',sans-serif;
+}
+.cmap-select:focus{border-color:var(--pu2);}
+.cmap-select.ok{border-color:var(--gr);color:var(--gr2);}
+.cmap-select.no{border-color:var(--ro);color:var(--ro2);}
+
+/* ============================================================
+   DRAG & DROP
+   ============================================================ */
+.dnd-pool{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;min-height:40px;}
+.dnd-item{
+  background:var(--s2);border:1px solid var(--b1);border-radius:8px;
+  padding:8px 13px;cursor:grab;font-size:.82rem;font-weight:600;
+  user-select:none;transition:all .15s;
+}
+.dnd-item:hover{border-color:var(--cy2);transform:scale(1.02);}
+.dnd-item.dragging{opacity:.35;cursor:grabbing;}
+.dnd-item.cpok{border-color:var(--gr);color:var(--gr2);}
+.dnd-item.cpno{border-color:var(--ro);color:var(--ro2);}
+.dnd-zones{display:grid;grid-template-columns:1fr;gap:11px;}
+.dnd-zone-hd{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+.dnd-zone{
+  background:var(--s1);border:2px dashed var(--b1);border-radius:var(--rs);
+  padding:9px;min-height:64px;transition:all .18s;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;
+}
+.dnd-zone.over{border-color:var(--pu2);background:rgba(139,92,246,.05);}
+
+/* ============================================================
+   PYRAMID
+   ============================================================ */
+.pyr-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;}
+.pyr-item{
+  background:var(--s2);border:1px solid var(--b1);border-radius:8px;
+  padding:10px 16px;cursor:grab;font-size:.86rem;font-weight:700;
+  user-select:none;transition:all .15s;font-family:'Cabinet Grotesk',sans-serif;
+}
+.pyr-item:hover{border-color:var(--go2);}
+.pyr-item.cpok{border-color:var(--gr);color:var(--gr2);}
+.pyr-item.cpno{border-color:var(--ro);color:var(--ro2);}
+.pyr-levels{display:flex;flex-direction:column;gap:9px;}
+.pyr-row{display:flex;align-items:center;gap:10px;}
+.pyr-badge{font-size:.68rem;color:var(--mu);text-transform:uppercase;width:56px;text-align:right;flex-shrink:0;letter-spacing:.05em;line-height:1.3;}
+.pyr-slot{
+  flex:1;background:var(--s1);border:2px dashed var(--b1);border-radius:var(--rs);
+  min-height:50px;padding:7px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--mu);transition:all .18s;text-align:center;
+}
+.pyr-slot.over{border-color:var(--go2);background:rgba(245,158,11,.05);}
+.pyr-slot.full{border-style:solid;border-color:var(--b2);color:var(--tx);}
+
+/* ============================================================
+   CONNECT (match)
+   ============================================================ */
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.con-item{
+  background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);
+  padding:12px;cursor:pointer;font-size:.8rem;font-weight:600;line-height:1.35;
+  transition:all .18s;text-align:center;
+}
+.con-item:hover{border-color:var(--pu2);}
+.con-item.sel{border-color:var(--pu2);background:rgba(139,92,246,.12);color:var(--pu2);}
+.con-item.mat{border-color:var(--gr);background:rgba(16,185,129,.08);color:var(--gr2);cursor:default;}
+.con-item.err{border-color:var(--ro);animation:shake .3s ease;}
+
+/* ============================================================
+   SORT SENTENCES (new) 
+   ============================================================ */
+.ss-instruction{font-size:.85rem;color:var(--mu);text-align:center;margin-bottom:14px;}
+.ss-definition{
+  background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);
+  border-radius:var(--rs);padding:12px 14px;font-size:.85rem;color:var(--go2);
+  text-align:center;margin-bottom:16px;line-height:1.5;
+}
+.ss-words{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px;min-height:50px;}
+.ss-assembled{
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px;min-height:50px;
+  background:var(--s1);border:2px dashed var(--b1);border-radius:var(--rs);padding:10px;
+}
+.ss-word{
+  background:var(--s3);border:1.5px solid var(--b2);border-radius:8px;
+  padding:8px 13px;cursor:pointer;font-size:.85rem;font-weight:700;transition:all .15s;
+}
+.ss-word:hover{border-color:var(--pu2);background:rgba(139,92,246,.08);}
+.ss-word.placed{background:rgba(139,92,246,.1);border-color:var(--pu);}
+.ss-word.ok-w{border-color:var(--gr);color:var(--gr2);cursor:default;}
+.ss-word.no-w{border-color:var(--ro);color:var(--ro2);}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+.result-wrap{width:100%;max-width:480px;text-align:center;margin:0 auto;padding:40px 14px;}
+.res-emoji{font-size:68px;display:block;margin-bottom:14px;}
+.res-title{font-size:1.9rem;font-weight:900;margin-bottom:6px;}
+.res-sub{color:var(--mu);font-size:.88rem;margin-bottom:20px;}
+.stars-big{font-size:2rem;letter-spacing:5px;margin-bottom:18px;}
+.res-stats{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;}
+.rs{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 18px;text-align:center;min-width:85px;}
+.rsv{font-size:1.7rem;font-weight:900;color:var(--go2);}
+.rsl{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;}
+.medals{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px;}
+.medal{
+  background:var(--s2);border:1px solid var(--b1);
+  border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;
+  display:flex;align-items:center;gap:5px;
+}
+.medal.on{border-color:var(--go2);background:rgba(245,158,11,.08);color:var(--go2);}
+.errors-box{
+  background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.2);
+  border-radius:var(--r);padding:16px;margin-bottom:18px;text-align:left;
+}
+.eb-title{font-size:.82rem;font-weight:800;color:var(--ro2);margin-bottom:12px;}
+.eb-item{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);padding:11px;margin-bottom:7px;}
+.eb-q{font-size:.78rem;color:var(--mu);margin-bottom:3px;}
+.eb-a{font-size:.8rem;color:var(--gr2);font-weight:700;}
+
+/* ============================================================
+   MASTERY
+   ============================================================ */
+#mastery{align-items:center;padding:30px 14px;}
+.mas-inner{width:100%;max-width:480px;}
+.mas-title{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:900;line-height:1.1;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--go2),var(--or2),var(--ro2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.mas-sub{color:var(--mu);font-size:.88rem;margin-bottom:24px;}
+.mas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.mas-s{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px;text-align:center;}
+.mas-sv{font-size:1.8rem;font-weight:900;}
+.mas-sl{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+.topic-mastery{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px;margin-bottom:12px;}
+.tm-title{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin-bottom:12px;}
+.tm-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.tm-label{font-size:.8rem;font-weight:600;width:140px;flex-shrink:0;line-height:1.2;}
+.tm-bar{flex:1;height:7px;background:var(--s3);border-radius:999px;overflow:hidden;}
+.tm-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pu),var(--go));transition:width 1s ease;}
+.tm-pct{font-size:.75rem;font-weight:700;color:var(--go2);width:34px;text-align:right;}
+.weak-box{background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.2);border-radius:var(--r);padding:16px;margin-bottom:18px;}
+.wb-title{font-size:.82rem;font-weight:800;color:var(--ro2);margin-bottom:10px;}
+.wb-item{font-size:.8rem;color:var(--mu);padding:5px 0;border-bottom:1px solid var(--b1);line-height:1.5;}
+.wb-item:last-child{border-bottom:none;}
+
+/* ============================================================
+   SUMMARY
+   ============================================================ */
+#summary{padding:0 14px 40px;align-items:center;}
+.sum-inner{width:100%;max-width:600px;padding-top:18px;}
+.sum-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px;margin-bottom:11px;}
+.sum-card h4{font-size:.95rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sum-card p,.sum-card ul{font-size:.83rem;color:var(--mu);line-height:1.75;}
+.sum-card ul{padding-left:16px;}
+.sum-card strong{color:var(--tx);}
+
+@media(max-width:400px){
+  .sq-opts,.dnd-zones,.games-grid,.daily-opts,.tf-btns{grid-template-columns:1fr;}
+  .tf-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div id="confetti"></div>
+
+<!-- ============================================================ WELCOME ============================================================ -->
+<div id="welcome" class="screen active">
+  <div class="w-hero stagger">
+    <div><span class="tag tpu">📚 Tema 1 · Dret i Convivència</span></div>
+    <h1 class="w-name">Hola, Alyson! ✨</h1>
+    <p class="w-sub">Psicologia de l'aprenentatge aplicada. Domina el 100% del tema.</p>
+  </div>
+  <div class="w-max stagger">
+    <!-- Daily Mission -->
+    <div class="mission-box" id="mission-box">
+      <div class="mission-icon" id="mission-icon">🎯</div>
+      <div style="flex:1">
+        <div class="mission-text"><strong id="mission-title">Missió del dia</strong><span id="mission-desc">Completa 3 activitats avui</span></div>
+        <div class="mission-bar"><div class="mission-fill" id="mission-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <!-- Spaced Repetition Alert -->
+    <div class="sr-alert" id="sr-alert">
+      <div class="sr-alert-icon">🔁</div>
+      <div class="sr-alert-text">
+        <strong>Hora de repassar!</strong>
+        <span id="sr-alert-text">Tens tarjetes pendents de repetició espaciada</span>
+        <button class="btn btn-go btn-xs" style="margin-top:8px" onclick="startGame('flashcards')">Repassar ara →</button>
+      </div>
+    </div>
+    <!-- Streak + XP -->
+    <div class="streak-row">
+      <div class="streak-card">
+        <div class="sc-icon" id="sc-icon">🔥</div>
+        <div><div class="sc-val" id="sc-streak">0</div><div class="sc-lbl">Dies de racha</div></div>
+      </div>
+      <div class="streak-card">
+        <div class="sc-icon">⚡</div>
+        <div><div class="sc-val" id="sc-xp" style="color:var(--go2)">0</div><div class="sc-lbl">XP total</div></div>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="stats3">
+      <div class="stat3"><div class="sv" id="st-done" style="color:var(--pu2)">0/9</div><div class="sl">Completats</div></div>
+      <div class="stat3"><div class="sv" id="st-avg" style="color:var(--go2)">—</div><div class="sl">Mitjana</div></div>
+      <div class="stat3"><div class="sv" id="st-stars">⭐0</div><div class="sl">Estrelles</div></div>
+    </div>
+
+    <!-- Daily Challenge -->
+    <div id="daily-entry" style="margin-bottom:14px">
+      <div class="summary-link" onclick="startGame('daily')" style="background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(244,63,94,.06));border-color:rgba(245,158,11,.3)">
+        <span style="font-size:1.5rem">🌅</span>
+        <div>
+          <div style="font-size:.9rem;font-weight:800;color:var(--go2)">Repte Diari</div>
+          <div style="font-size:.75rem;color:var(--mu)" id="daily-status">5 preguntes sorpresa — Fes-ho primer!</div>
+        </div>
+        <span style="margin-left:auto;color:var(--mu)">→</span>
+      </div>
+    </div>
+
+    <!-- Games -->
+    <div class="games-section-title">🎮 Jocs d'Aprenentatge</div>
+    <div class="games-grid" id="games-grid"></div>
+
+    <!-- Extras -->
+    <div class="summary-link" onclick="showScreen('mastery')">
+      <span>🏆</span><span style="font-size:.88rem;font-weight:700">Veure Progrés Total i Punts Febles</span><span style="margin-left:auto;color:var(--mu)">→</span>
+    </div>
+    <div class="summary-link" onclick="showScreen('summary')">
+      <span>📖</span><span style="font-size:.88rem;font-weight:700">Resum Complet del Tema</span><span style="margin-left:auto;color:var(--mu)">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ DAILY CHALLENGE ============================================================ -->
+<div id="daily" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🌅 Repte Diari</span>
+    <div class="chip">Pts: <b id="daily-pts">0</b></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 14px 40px">
+    <div style="width:100%;max-width:520px">
+      <div class="daily-header">
+        <div class="daily-title" id="daily-title">Repte Diari 🌅</div>
+        <div class="daily-sub" id="daily-sub">5 preguntes per activar la memòria d'ahir</div>
+        <div class="daily-progress" id="daily-progress" style="margin-top:14px;justify-content:center"></div>
+      </div>
+      <div class="daily-q" id="daily-q"></div>
+      <div class="daily-opts" id="daily-opts"></div>
+      <div class="daily-exp" id="daily-exp"></div>
+      <div class="fb" id="daily-fb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FLASHCARDS ============================================================ -->
+<div id="flashcards" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🃏 Flashcards SRS</span>
+    <div class="chip"><b id="fc-remain">0</b> restants</div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="fc-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:540px">
+      <div id="fc-cat-tag" style="margin-bottom:12px;text-align:center"></div>
+      <div class="fc-dots" id="fc-dots"></div>
+      <div class="fc-wrap">
+        <div class="flashcard" id="flashcard" onclick="fcFlip()">
+          <div class="fc-face fc-front">
+            <div class="fc-label">Concepte</div>
+            <div class="fc-q" id="fc-q"></div>
+            <div class="fc-hint">👆 Toca per veure la resposta</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">Definició</div>
+            <div class="fc-a" id="fc-a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-queue-info" id="fc-queue-info"></div>
+      <div id="fc-srs-btns" style="display:none">
+        <div class="srs-buttons">
+          <button class="srs-btn srs-easy" onclick="fcRate(4)">😊 Fàcil<span class="srs-sublabel">+5 dies</span></button>
+          <button class="srs-btn srs-ok" onclick="fcRate(3)">🙂 Bé<span class="srs-sublabel">+3 dies</span></button>
+          <button class="srs-btn srs-hard" onclick="fcRate(2)">😅 Difícil<span class="srs-sublabel">+1 dia</span></button>
+          <button class="srs-btn srs-again" onclick="fcRate(1)">😰 De nou<span class="srs-sublabel">Avui</span></button>
+        </div>
+      </div>
+      <div id="fc-next-btn" style="display:none;margin-bottom:10px">
+        <button class="btn btn-ghost btn-full" onclick="fcNext()">Veure la carta →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SPEED QUIZ ============================================================ -->
+<div id="speedquiz" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">⚡ Speed Quiz</span>
+    <div class="chip">Pts: <b id="sq-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="sq-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div class="sq-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="hearts" id="sq-hearts"></div>
+        <div class="timer-ring">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="tr-bg" cx="40" cy="40" r="34"/>
+            <circle class="tr-p" id="sq-ring" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="0"/>
+          </svg>
+          <div class="tnum" id="sq-timer">15</div>
+        </div>
+        <span class="tag tpu" id="sq-qnum">1/20</span>
+      </div>
+      <div class="sq-qtext" id="sq-q"></div>
+      <div class="sq-opts" id="sq-opts"></div>
+      <div class="sq-exp" id="sq-exp"></div>
+      <div class="fb" id="sq-fb" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ TRUE/FALSE ============================================================ -->
+<div id="truefalse" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">✅ Veritat o Fals</span>
+    <div class="chip">Pts: <b id="tf-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="tf-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:520px">
+      <div class="tag tgr" style="margin-bottom:14px" id="tf-num">1/18</div>
+      <div class="tf-stmt" id="tf-stmt"></div>
+      <div class="tf-btns">
+        <div class="tf-btn t" id="tfT" onclick="tfAns(true)">✅ VERITAT</div>
+        <div class="tf-btn f" id="tfF" onclick="tfAns(false)">❌ FALS</div>
+      </div>
+      <div class="tf-exp" id="tf-exp"></div>
+      <div class="fb" id="tf-fb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FILL IN BLANK ============================================================ -->
+<div id="fillin" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">✏️ Omple els Buits</span>
+    <div class="chip">Encerts: <b id="fitb-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="fitb-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:540px">
+      <div class="tag tor" style="margin-bottom:14px" id="fitb-num">1/15</div>
+      <div class="fitb-card" id="fitb-card"></div>
+      <div class="fitb-chips" id="fitb-chips"></div>
+      <div class="fb" id="fitb-fb"></div>
+      <div style="display:flex;gap:9px;justify-content:center">
+        <button class="btn btn-ghost btn-sm" onclick="fitbSkip()">Saltar</button>
+        <button class="btn btn-pu btn-sm" onclick="fitbCheck()">Confirmar ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ WORD SCRAMBLE ============================================================ -->
+<div id="scramble" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🔤 Desxifra el Terme</span>
+    <div class="chip">Pts: <b id="ws-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="ws-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:520px">
+      <div class="tag tcy" style="margin-bottom:14px" id="ws-num">1/12</div>
+      <p class="ws-instruction">Llegeix la definició i reconstrueix el terme correcte</p>
+      <div class="ws-definition" id="ws-def"></div>
+      <div class="ws-assembled" id="ws-assembled"></div>
+      <div class="ws-letters" id="ws-letters"></div>
+      <div class="fb" id="ws-fb"></div>
+      <div style="display:flex;gap:9px;justify-content:center">
+        <button class="btn btn-ghost btn-sm" onclick="wsClear()">Esborrar</button>
+        <button class="btn btn-cy btn-sm" onclick="wsCheck()">Confirmar ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CASE STUDY ============================================================ -->
+<div id="cases" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">⚖️ Casos Pràctics</span>
+    <div class="chip">Pts: <b id="cs-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="cs-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:560px">
+      <div class="tag tgo" style="margin-bottom:14px" id="cs-num">1/10</div>
+      <div class="case-scenario" id="cs-scenario"></div>
+      <div class="case-question" id="cs-question"></div>
+      <div class="case-opts" id="cs-opts"></div>
+      <div class="case-exp" id="cs-exp"></div>
+      <div class="fb" id="cs-fb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CONCEPT MAP ============================================================ -->
+<div id="cmap" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🗺️ Mapa Conceptual</span>
+    <div class="chip">Pts: <b id="cm-score">0</b></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:580px">
+      <p class="cmap-instruction">Selecciona la relació correcta per a cada parella de conceptes</p>
+      <div class="cmap-pairs" id="cmap-pairs"></div>
+      <div class="fb" id="cm-fb" style="margin-bottom:12px"></div>
+      <button class="btn btn-pu btn-full" onclick="cmCheck()">Comprovar totes ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ DRAG & DROP ============================================================ -->
+<div id="dragdrop" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🧩 Classifica!</span>
+    <div class="chip">Pts: <b id="dnd-score">0</b></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:560px">
+      <p style="font-size:.82rem;color:var(--mu);text-align:center;margin-bottom:14px">Arrossega cada exemple al seu tipus de norma</p>
+      <div class="dnd-pool" id="dnd-pool"></div>
+      <div class="dnd-zones" id="dnd-zones"></div>
+      <div class="fb" id="dnd-fb" style="margin:10px 0"></div>
+      <button class="btn btn-pu btn-full" onclick="dndCheck()">Comprovar ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ PYRAMID ============================================================ -->
+<div id="pyramid" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🏛️ Piràmide Normativa</span>
+    <div class="chip">Pts: <b id="pyr-score">0</b></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:500px">
+      <p class="pyr-instruction" style="font-size:.85rem;color:var(--mu);text-align:center;margin-bottom:14px">Ordena de major a menor rang jeràrquic</p>
+      <div class="pyr-pool" id="pyr-pool"></div>
+      <div class="pyr-levels" id="pyr-levels"></div>
+      <div class="fb" id="pyr-fb" style="margin:10px 0"></div>
+      <button class="btn btn-pu btn-full" onclick="pyrCheck()">Comprovar ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SORT SENTENCES ============================================================ -->
+<div id="sortwords" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🔀 Ordena la Definició</span>
+    <div class="chip">Pts: <b id="ss-score">0</b></div>
+  </div>
+  <div style="padding:0 14px 6px"><div class="pbar"><div class="pfill" id="ss-bar" style="width:0%"></div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px">
+    <div style="width:100%;max-width:520px">
+      <div class="tag tpu" style="margin-bottom:14px" id="ss-num">1/10</div>
+      <p class="ss-instruction">Toca les paraules en l'ordre correcte per construir la definició</p>
+      <div class="ss-definition" id="ss-def"></div>
+      <div class="ss-assembled" id="ss-assembled"></div>
+      <div class="ss-words" id="ss-words"></div>
+      <div class="fb" id="ss-fb"></div>
+      <div style="display:flex;gap:9px;justify-content:center">
+        <button class="btn btn-ghost btn-sm" onclick="ssClear()">Esborrar</button>
+        <button class="btn btn-pu btn-sm" onclick="ssCheck()">Confirmar ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ RESULT ============================================================ -->
+<div id="result" class="screen">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 14px 40px">
+    <div class="result-wrap stagger">
+      <span class="res-emoji" id="res-emoji">🏆</span>
+      <h2 class="res-title" id="res-title" style="background:linear-gradient(135deg,var(--go2),var(--or2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Excel·lent!</h2>
+      <p class="res-sub" id="res-sub"></p>
+      <div class="stars-big" id="res-stars"></div>
+      <div class="res-stats" id="res-stats"></div>
+      <div class="medals" id="res-medals"></div>
+      <div id="res-errors"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-go" onclick="goHome()">🏠 Inici</button>
+        <button class="btn btn-ghost" id="res-retry">🔄 Repetir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ MASTERY ============================================================ -->
+<div id="mastery" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">🏆 Progrés Total</span>
+    <span></span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 14px 40px">
+    <div class="mas-inner stagger">
+      <div class="tag tgo" style="margin-bottom:14px">🎓 Anàlisi del Teu Aprenentatge</div>
+      <h2 class="mas-title" id="mas-title">Progrés d'Alyson</h2>
+      <p class="mas-sub" id="mas-sub"></p>
+      <div class="mas-grid" id="mas-grid"></div>
+      <div class="topic-mastery">
+        <div class="tm-title">📊 Domini per Apartat</div>
+        <div id="tm-rows"></div>
+      </div>
+      <div class="weak-box" id="weak-box" style="display:none">
+        <div class="wb-title">⚠️ Punts Febles — Repassa-ho!</div>
+        <div id="weak-items"></div>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-pu" onclick="goHome()">🏠 Inici</button>
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('summary')">📖 Resum</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SUMMARY ============================================================ -->
+<div id="summary" class="screen">
+  <div class="ghead">
+    <button class="back" onclick="goHome()">← Tornar</button>
+    <span class="ghead-title">📖 Resum del Tema</span>
+    <span></span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center">
+    <div class="sum-inner stagger">
+      <div class="sum-card"><h4><span class="tag tpu">1</span> Què és el Dret?</h4><p>El dret és el <strong>conjunt de normes que regulen el comportament</strong> de les persones i que poden ser imposades per l'autoritat pública. Estableix conductes permeses, obligatòries i prohibides. <strong>No és immutable</strong>: evoluciona amb la societat.</p></div>
+      <div class="sum-card"><h4><span class="tag tro">2</span> Funcions del Dret</h4><ul><li><strong>Regular la convivència</strong> — normes de trànsit, relacions laborals, ús de l'espai públic</li><li><strong>Prevenir i resoldre conflictes</strong> — jutges i tribunals apliquen les lleis</li><li><strong>Garantir drets i llibertats</strong> — protegeix el ciutadà davant abusos de poder</li></ul></div>
+      <div class="sum-card"><h4><span class="tag tcy">3</span> Tipus de Normes</h4><ul><li><strong>Socials</strong>: no escrites, pressió social (saludar, fer cua, cedir seient)</li><li><strong>Morals</strong>: conviccions personals, sanció interna (culpa) o judici aliè; varien entre cultures</li><li><strong>Jurídiques</strong>: creades per l'Estat, obligatòries, sanció legal (multes, presó)</li></ul></div>
+      <div class="sum-card"><h4><span class="tag tgr">4</span> Característiques de les Normes Jurídiques</h4><ul><li><strong>Generalitat</strong>: s'apliquen a tothom en situació semblant → igualtat davant la llei</li><li><strong>Obligatorietat</strong>: s'han de complir; <em>desconèixer-les NO eximeix del compliment</em></li><li><strong>Coercibilitat</strong>: l'Estat pot forçar el compliment (policia, tribunals, sancions)</li></ul></div>
+      <div class="sum-card"><h4><span class="tag tgo">5</span> Qui crea les lleis?</h4><p>Les <strong>Corts Generals</strong> (parlament). Format per: <strong>Congrés dels Diputats</strong> (cambra principal: debat, aprova lleis, controla govern, aprova pressupostos) + <strong>Senat</strong> (revisa lleis, representa territoris). Sistema = <em>bicameralisme</em>. Procés: proposta → debat → votació → publicació.</p></div>
+      <div class="sum-card"><h4><span class="tag tpu">6</span> Jerarquia Normativa (piràmide)</h4><ul><li>🥇 <strong>Constitució (1978)</strong> — màxim rang; controlada pel Tribunal Constitucional</li><li>🥈 <strong>Lleis Orgàniques</strong> — drets fonamentals, sistema electoral; majoria absoluta</li><li>🥉 <strong>Lleis Ordinàries</strong> — educació, sanitat, empreses, medi ambient</li><li>4️⃣ <strong>Reglaments</strong> — elaborats pel govern; concreten les lleis</li></ul></div>
+      <div class="sum-card"><h4><span class="tag tro">7</span> Estat de Dret</h4><p>Sistema on <strong>tothom, inclòs el govern, està sotmès a la llei</strong>. Elements: govern limitat per lleis · drets reconeguts i protegits · <strong>tribunals independents</strong>. Base de les democràcies modernes. Sense ell, el poder seria arbitrari.</p></div>
+      <div style="height:12px"></div>
+      <button class="btn btn-pu btn-full" onclick="goHome()">← Tornar a l'inici</button>
+      <div style="height:30px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ JAVASCRIPT ================================================================ -->
+<script>
+// ============================= ALL DATA =============================
+
+const FC_ALL = [
+  {cat:"📌 Concepte",q:"Què és el Dret?",a:"Conjunt de normes que regulen el comportament humà i que l'autoritat pública pot imposar."},
+  {cat:"📌 Concepte",q:"Per què és necessari el Dret?",a:"Perquè sense normes comunes els conflictes es resoldrien per la força, impossibilitant la convivència pacífica."},
+  {cat:"📌 Concepte",q:"El Dret és immutable (fix per sempre)?",a:"No. El Dret evoluciona per adaptar-se als canvis socials, econòmics i culturals d'una societat."},
+  {cat:"⚙️ Funcions",q:"Quines 3 funcions essencials té el Dret?",a:"1) Regular la convivència, 2) Prevenir i resoldre conflictes, 3) Garantir drets i llibertats."},
+  {cat:"⚙️ Funcions",q:"Com resol el Dret els conflictes de propietat?",a:"A través del sistema judicial, que interpreta i aplica les lleis per determinar qui té el dret legítim."},
+  {cat:"⚙️ Funcions",q:"Exemples de convivència que regula el Dret",a:"Normes de trànsit, relacions laborals, transaccions comercials, ús de l'espai públic, funcionament d'institucions."},
+  {cat:"📋 Normes",q:"Normes socials: definició",a:"Regles no escrites acceptades per la comunitat, apreses per convivència i mantingudes per pressió social."},
+  {cat:"📋 Normes",q:"Exemples de normes socials",a:"Saludar en entrar a un lloc, fer cua, cedir el seient, parlar amb respecte."},
+  {cat:"📋 Normes",q:"Normes morals: definició",a:"Normes basades en conviccions personals sobre el bé i el mal. La sanció és interna (culpa) o judici social."},
+  {cat:"📋 Normes",q:"Diferència entre normes socials i morals",a:"Les socials provenen de la convivència i el grup; les morals provenen de la consciència personal i els valors."},
+  {cat:"📋 Normes",q:"Normes jurídiques: definició",a:"Lleis creades per l'Estat. Obligatòries per a tothom en un territori i garantides per sancions legals."},
+  {cat:"📋 Normes",q:"Exemples de sancions jurídiques",a:"Multes econòmiques, sancions administratives, retirada de permisos o llicències, penes de presó."},
+  {cat:"⚖️ Caract.",q:"Generalitat de les normes jurídiques",a:"S'apliquen a totes les persones en una situació determinada, garantint la igualtat davant la llei."},
+  {cat:"⚖️ Caract.",q:"Obligatorietat de les normes jurídiques",a:"Tothom ha de respectar les lleis. El desconeixement de la llei NO eximeix del seu compliment."},
+  {cat:"⚖️ Caract.",q:"Coercibilitat de les normes jurídiques",a:"Capacitat de l'Estat per forçar el compliment mitjançant la policia, tribunals i sistema judicial."},
+  {cat:"🏛️ Instit.",q:"Bicameralisme",a:"Sistema parlamentari amb dues cambres: Congrés dels Diputats i Senat, formant les Corts Generals."},
+  {cat:"🏛️ Instit.",q:"Congrés dels Diputats: funcions",a:"Debat i aprova les lleis, controla el govern i aprova els pressupostos generals de l'Estat."},
+  {cat:"🏛️ Instit.",q:"El Senat: funció principal",a:"Revisar les lleis aprovades pel Congrés i representar els interessos dels territoris de l'Estat."},
+  {cat:"🏛️ Instit.",q:"Com es trien els senadors?",a:"La majoria per elecció dels ciutadans; alguns son designats pels parlaments de les comunitats autònomes."},
+  {cat:"🏛️ Instit.",q:"Fases del procés d'elaboració d'una llei",a:"1) Proposta, 2) Debat parlamentari, 3) Votació, 4) Publicació oficial i entrada en vigor."},
+  {cat:"🏛️ Instit.",q:"Tribunal Constitucional",a:"Institució que controla que totes les lleis respectin la Constitució. Pot declarar normes inconstitucionals."},
+  {cat:"📜 Jerarquia",q:"Constitució espanyola (1978)",a:"Norma fonamental i de rang superior. Estableix drets fonamentals, organització de l'Estat i separació de poders."},
+  {cat:"📜 Jerarquia",q:"Quan es va aprovar la Constitució i per quin motiu?",a:"L'any 1978, durant la Transició democràtica, per establir un sistema democràtic després de la dictadura franquista."},
+  {cat:"📜 Jerarquia",q:"Lleis orgàniques: definició",a:"Normes que desenvolupen aspectes fonamentals de la Constitució (drets, sistema electoral, institucions). Requereixen majoria absoluta."},
+  {cat:"📜 Jerarquia",q:"Lleis ordinàries: definició",a:"El tipus de llei més habitual. Regulen educació, sanitat, empreses, medi ambient... Han de respectar Constitució i lleis orgàniques."},
+  {cat:"📜 Jerarquia",q:"Reglaments: definició",a:"Normes de rang inferior elaborades pel govern o administracions per concretar l'aplicació de les lleis. No poden contradir les lleis."},
+  {cat:"📜 Jerarquia",q:"Ordre de la jerarquia normativa a Espanya",a:"1º Constitució → 2º Lleis orgàniques → 3º Lleis ordinàries → 4º Reglaments."},
+  {cat:"🌍 Estat",q:"Estat de Dret: definició",a:"Sistema on tothom, inclòs el govern, està sotmès a la llei i els drets dels ciutadans estan protegits."},
+  {cat:"🌍 Estat",q:"3 elements essencials de l'Estat de Dret",a:"1) Govern sotmès a la llei, 2) Drets i llibertats reconeguts, 3) Tribunals independents i imparcials."},
+  {cat:"🌍 Estat",q:"Per què és important la independència judicial?",a:"Perquè els jutges han de poder aplicar la llei de manera imparcial, sense pressions del govern ni d'altres poders."},
+];
+
+const SQ_ALL = [
+  {q:"Quina característica permet a l'Estat imposar sancions per incomplir les lleis?",opts:["Generalitat","Obligatorietat","Coercibilitat","Legitimitat"],ans:2,exp:"La coercibilitat és la capacitat de l'Estat per forçar el compliment de normes jurídiques via policia, tribunals i sistema judicial."},
+  {q:"En quin any va ser aprovada la Constitució espanyola?",opts:["1975","1977","1978","1982"],ans:2,exp:"Aprovada el 1978 durant la Transició democràtica, després de la dictadura franquista."},
+  {q:"Quin principi estableix que el desconeixement de la llei no eximeix del seu compliment?",opts:["Coercibilitat","Obligatorietat","Generalitat","Igualtat"],ans:1,exp:"L'obligatorietat implica que tothom ha de complir les lleis independentment de si les coneix o no."},
+  {q:"Quina institució controla que les lleis respectin la Constitució?",opts:["El Senat","El Congrés","Tribunal Constitucional","El Govern"],ans:2,exp:"El Tribunal Constitucional garanteix que totes les normes s'ajustin als principis constitucionals."},
+  {q:"Com s'anomena el sistema parlamentari amb dues cambres?",opts:["Monocameralisme","Tricameralisme","Bicameralisme","Parlamentarisme"],ans:2,exp:"Bicameralisme: Congrés dels Diputats + Senat = Corts Generals."},
+  {q:"Quin és el rang MÉS ALT a la jerarquia normativa?",opts:["Llei orgànica","Reglament","Llei ordinària","Constitució"],ans:3,exp:"La Constitució ocupa el nivell màxim. Cap llei pot contradir-la."},
+  {q:"Quin tipus de norma es manté per pressió social?",opts:["Jurídica","Moral","Social","Orgànica"],ans:2,exp:"Les normes socials (saludar, fer cua...) no estan escrites i s'aprenen per convivència."},
+  {q:"Quina és la funció principal del Senat?",opts:["Aprovar pressupostos","Controlar el govern","Revisar lleis del Congrés i representar territoris","Crear reglaments"],ans:2,exp:"El Senat revisa les lleis del Congrés i representa els interessos dels territoris."},
+  {q:"Quina llei regula drets fonamentals i necessita majoria absoluta?",opts:["Reglament","Llei ordinària","Llei orgànica","Decret llei"],ans:2,exp:"Les lleis orgàniques regulen drets fonamentals, sistema electoral i certes institucions."},
+  {q:"En un Estat de Dret, qui HA de complir les lleis?",opts:["Només ciutadans","Només empreses","Tots, inclòs el govern","Només funcionaris"],ans:2,exp:"En un Estat de Dret, tothom, inclòs el govern, està sotmès a la llei."},
+  {q:"Quin exemple és una norma JURÍDICA?",opts:["Cedir el seient al bus","Ajudar per sentit moral","Pagar impostos","Saludar en arribar"],ans:2,exp:"Pagar impostos és obligació legal amb sancions jurídiques si s'incompleix."},
+  {q:"Quines son les 3 característiques de les normes jurídiques?",opts:["Generalitat, flexibilitat, coercibilitat","Generalitat, obligatorietat, coercibilitat","Territorialitat, obligatorietat, coercibilitat","Generalitat, voluntarietat, coercibilitat"],ans:1,exp:"Les tres característiques: generalitat (per a tothom), obligatorietat (s'han de complir) i coercibilitat (l'Estat pot forçar-les)."},
+  {q:"Qui elabora els reglaments?",opts:["El parlament","Tribunal Constitucional","El govern i les administracions","Els jutges"],ans:2,exp:"Els reglaments son elaborats pel govern o administracions per concretar com s'apliquen les lleis."},
+  {q:"Per quin motiu el Dret pot canviar amb el temps?",opts:["Per decisions arbitràries","Per adaptar-se als canvis socials i culturals","Perquè els jutges ho decideixen","Per influència externa"],ans:1,exp:"El Dret és dinàmic i reflecteix els valors i necessitats d'una societat en un moment concret."},
+  {q:"Quina és la sanció típica d'una norma MORAL?",opts:["Multa econòmica","Presó","Sentiment de culpa o judici social","Retirada de permisos"],ans:2,exp:"Les normes morals no tienen sanció legal; la conseqüència és interna (culpa) o el judici dels altres."},
+  {q:"Quin document defineix l'organització política fonamental d'Espanya?",opts:["El Codi Civil","La Llei Orgànica Electoral","La Constitució","Els Pressupostos Generals"],ans:2,exp:"La Constitució de 1978 és la norma fonamental que estableix l'organització política i els drets dels ciutadans."},
+  {q:"Si un reglament contradiu una llei ordinària, que passa?",opts:["El reglament prevaleix","Els tribunals han d'elegir","El reglament pot ser anul·lat","S'apliquen els dos"],ans:2,exp:"Per la jerarquia normativa, els reglaments no poden contradir les lleis. Si ho fan, els tribunals els poden anul·lar."},
+  {q:"Quin principi garanteix que les lleis s'apliquen igual a tothom?",opts:["Coercibilitat","Obligatorietat","Generalitat","Legitimitat"],ans:2,exp:"La generalitat garanteix el principi d'igualtat davant la llei: tothom es tractat igual en situacions similars."},
+  {q:"Quina cambra parlamentaria té més pes en el procés legislatiu?",opts:["El Senat","El Congrés dels Diputats","El Tribunal Constitucional","El Consell d'Estat"],ans:1,exp:"El Congrés dels Diputats és la cambra principal: és on es debaten i s'aproven les lleis."},
+  {q:"Quins drets garanteix l'Estat de Dret als ciutadans?",opts:["Només dret al treball","Llibertat, igualtat, participació política i d'altres drets fonamentals","Només drets econòmics","Drets discrecionals"],ans:1,exp:"L'Estat de Dret protegeix drets i llibertats fonamentals com la llibertat personal, d'expressió, igualtat davant la llei i participació política."},
+];
+
+const TF_ALL = [
+  {s:"Les normes jurídiques poden ser imposades per l'autoritat pública.",ans:true,exp:"Correcte. Aquesta és precisament la característica que les diferencia de les normes morals o socials."},
+  {s:"El desconeixement d'una llei eximeix del seu compliment.",ans:false,exp:"Fals! El principi d'obligatorietat estableix que el desconeixement de la llei NO eximeix del compliment."},
+  {s:"Les normes socials sempre estan recollides en textos legals.",ans:false,exp:"Fals. Les normes socials generalment NO estan escrites i s'aprenen a través de la convivència i l'observació."},
+  {s:"La Constitució espanyola va ser aprovada l'any 1978.",ans:true,exp:"Correcte. Es va aprovar durant la Transició democràtica, després del final de la dictadura franquista."},
+  {s:"El Senat és la cambra principal del parlament espanyol.",ans:false,exp:"Fals. La cambra principal és el Congrés dels Diputats. El Senat és la cambra de revisió i representació territorial."},
+  {s:"Els reglaments tenen un rang superior a les lleis ordinàries.",ans:false,exp:"Fals. Els reglaments estan per sota de les lleis ordinàries a la piràmide normativa."},
+  {s:"En un Estat de Dret, el govern pot actuar de manera arbitrària.",ans:false,exp:"Fals. El govern SEMPRE ha d'actuar d'acord amb les lleis i les decisions poden ser revisades pels tribunals."},
+  {s:"Les normes morals varien entre cultures i èpoques històriques.",ans:true,exp:"Correcte. El que és moralment acceptable en una societat pot no ser-ho en una altra. Són relatives al context cultural."},
+  {s:"Les lleis orgàniques regulen drets fonamentals de la Constitució.",ans:true,exp:"Correcte. Les lleis orgàniques desenvolupen drets fonamentals, el sistema electoral i certes institucions."},
+  {s:"La coercibilitat vol dir que les normes jurídiques son voluntàries.",ans:false,exp:"Fals! La coercibilitat és el contrari: és la capacitat de l'Estat per FORÇAR el compliment de les normes."},
+  {s:"El Tribunal Constitucional pot declarar una llei inconstitucional.",ans:true,exp:"Correcte. El Tribunal Constitucional controla que totes les normes respectin la Constitució i pot anul·lar les que la contradiguin."},
+  {s:"Les normes jurídiques NOMES imposen prohibicions.",ans:false,exp:"Fals. Les normes jurídiques fan AMBDUES coses: protegeixen drets (llibertat, educació...) i imposen obligacions (pagar impostos...)."},
+  {s:"El Dret és una realitat fixa i immutable.",ans:false,exp:"Fals. El Dret evoluciona per adaptar-se als canvis socials, econòmics i culturals d'una societat."},
+  {s:"La independència judicial és un element clau de l'Estat de Dret.",ans:true,exp:"Correcte. Els jutges han de poder aplicar la llei de manera imparcial, sense pressions de cap poder."},
+  {s:"El principi de generalitat significa que les lleis protegeixen nomes als rics.",ans:false,exp:"Fals. La generalitat garanteix que les lleis s'apliquen IGUAL a tothom: és el principi d'igualtat davant la llei."},
+  {s:"El Congrés dels Diputats té la funció d'aprovar els pressupostos generals de l'Estat.",ans:true,exp:"Correcte. Entre les funcions principals del Congrés hi ha debatre i aprovar lleis, controlar el govern I aprovar els pressupostos."},
+  {s:"Una norma social incomplerta pot comportar una pena de presó.",ans:false,exp:"Fals. Les normes socials no son jurídiques; el seu incompliment genera desaprovació social, NO sancions legals com la presó."},
+  {s:"La Constitució pot ser modificada per un reglament del govern.",ans:false,exp:"Fals. La Constitució és la norma de rang superior i només pot ser modificada per procediments especials molt exigents, NO per reglaments."},
+];
+
+const FITB_ALL = [
+  {s:"El dret és el conjunt de _____ que regulen el comportament de les persones.",blank:"normes",opts:["normes","costums","opinions","valors"]},
+  {s:"La _____ és la capacitat de l'Estat per fer complir les normes jurídiques.",blank:"coercibilitat",opts:["coercibilitat","generalitat","obligatorietat","legitimitat"]},
+  {s:"Les Corts Generals estan formades pel Congrés dels Diputats i el _____.",blank:"Senat",opts:["Senat","Govern","Tribunal","Parlament"]},
+  {s:"El desconeixement de la llei no _____ del seu compliment.",blank:"eximeix",opts:["eximeix","allibera","protegeix","separa"]},
+  {s:"La Constitució espanyola va ser aprovada l'any _____.",blank:"1978",opts:["1975","1978","1982","1977"]},
+  {s:"Els _____ concreten com s'han d'aplicar les lleis en situacions específiques.",blank:"reglaments",opts:["reglaments","tribunals","decrets","codis"]},
+  {s:"En un estat de _____, tothom inclòs el govern, està sotmès a la llei.",blank:"dret",opts:["dret","democràcia","justícia","poder"]},
+  {s:"Les normes _____ es mantenen per la pressió social, no per sancions legals.",blank:"socials",opts:["morals","jurídiques","socials","constitucionals"]},
+  {s:"La _____ garanteix que les normes jurídiques s'apliquen a tothom per igual.",blank:"generalitat",opts:["generalitat","coercibilitat","legitimitat","territorialitat"]},
+  {s:"El sistema parlamentari amb dues cambres s'anomena _____.",blank:"bicameralisme",opts:["bicameralisme","monocameralisme","federalisme","parlamentarisme"]},
+  {s:"Les lleis _____ regulen drets fonamentals i necessiten majoria absoluta.",blank:"orgàniques",opts:["orgàniques","ordinàries","constitucionals","administratives"]},
+  {s:"El _____ controla que totes les lleis respectin la Constitució.",blank:"Tribunal Constitucional",opts:["Tribunal Constitucional","Congrés","Senat","Govern"]},
+  {s:"Les normes _____ provenen de conviccions personals; la sanció és interna.",blank:"morals",opts:["morals","socials","jurídiques","administratives"]},
+  {s:"Per la jerarquia normativa, un reglament NO pot contradir una llei _____ .",blank:"ordinària",opts:["ordinària","social","moral","reglamentària"]},
+  {s:"El _____ és la cambra principal del parlament que debat i aprova les lleis.",blank:"Congrés dels Diputats",opts:["Congrés dels Diputats","Senat","Govern","Tribunal Constitucional"]},
+];
+
+const WS_ALL = [
+  {def:"Capacitat de l'Estat per forçar el compliment de les lleis.",word:"coercibilitat"},
+  {def:"Norma fonamental de rang superior aprovada l'any 1978.",word:"constitució"},
+  {def:"Sistema parlamentari amb dues cambres.",word:"bicameralisme"},
+  {def:"Normes de rang inferior elaborades pel govern per concretar les lleis.",word:"reglaments"},
+  {def:"Sistema polític on tothom, inclòs el govern, està sotmès a la llei.",word:"estat de dret",multiword:true},
+  {def:"Normes que regulen drets fonamentals i requereixen majoria absoluta.",word:"lleis orgàniques",multiword:true},
+  {def:"Característica que garanteix que les lleis s'apliquen igual a tothom.",word:"generalitat"},
+  {def:"Institució que controla que les lleis respectin la Constitució.",word:"tribunal constitucional",multiword:true},
+  {def:"Normes no escrites que es mantenen per pressió social.",word:"normes socials",multiword:true},
+  {def:"Principi que obliga a tothom a complir les lleis independentment de si les coneix.",word:"obligatorietat"},
+  {def:"Les dues cambres del parlament espanyol formen les ___.",word:"corts generals",multiword:true},
+  {def:"Conjunt de normes que regulen el comportament i que l'autoritat pot imposar.",word:"dret"},
+];
+
+const CASES_ALL = [
+  {
+    sc:"La <strong>Maria</strong> condueix a 110 km/h en una zona limitada a 90 km/h. Quan la multen, diu que no coneixia el límit de velocitat d'aquella via.",
+    q:"Quin principi jurídic s'aplica en aquest cas?",
+    opts:["La Maria té raó; no coneixia la norma","El principi d'obligatorietat: desconèixer la llei no eximeix del compliment","La coercibilitat no s'aplica en normes de trànsit","S'ha de revisar el reglament de trànsit"],
+    ans:1,exp:"L'obligatorietat estableix que tothom ha de complir les lleis. Que la Maria no conegués el límit no la eximeix de la sanció."
+  },
+  {
+    sc:"El <strong>Govern</strong> aprova un reglament que estableix mesures que clarament contradiuen una llei ordinària aprovada pel parlament.",
+    q:"Que hauria de passar amb aquest reglament?",
+    opts:["El reglament prevaleix perquè és més recent","Pot ser anul·lat pels tribunals per violar la jerarquia normativa","S'aplica el reglament nomes al govern","El Senat ha de decidir"],
+    ans:1,exp:"Per la jerarquia normativa, els reglaments no poden contradir lleis de rang superior. Si ho fan, els tribunals poden declarar-los nuls."
+  },
+  {
+    sc:"La <strong>Joana</strong> i el <strong>Pau</strong> disputen la propietat d'un terreny. No arriben a cap acord i Pau intenta solucionar-ho intimidant Joana.",
+    q:"Quina funció del Dret és clau en aquest conflicte?",
+    opts:["Regular la convivència laboral","Prevenir i resoldre conflictes de manera pacífica","Garantir la llibertat d'expressió","Elaborar nous reglaments"],
+    ans:1,exp:"El Dret té la funció de resoldre conflictes pacíficament a través del sistema judicial, evitant que s'imposin per la força."
+  },
+  {
+    sc:"L'<strong>Arnau</strong> no fa la cua al supermercat i se salta el torn de diverses persones. Les persones afectades el miren malament i li diuen que no és correcte.",
+    q:"Quin tipus de norma ha incomplert l'Arnau?",
+    opts:["Jurídica, i pot rebre una multa","Moral, per mancan de consciència","Social, i la sanció és la desaprovació del grup","Cap norma, és lliure de fer-ho"],
+    ans:2,exp:"Saltar-se la cua incompleix una norma social. La sanció és la pressió del grup (mirades, crítiques), NO una sanció legal."
+  },
+  {
+    sc:"El <strong>Parlament</strong> vol aprovar una llei que limita la llibertat d'expressió de manera molt restrictiva. Diverses persones la impugnen.",
+    q:"Quina institució ha d'analitzar si aquesta llei respecta la Constitució?",
+    opts:["El Senat","El President del Govern","El Tribunal Constitucional","El Congrés dels Diputats"],
+    ans:2,exp:"El Tribunal Constitucional és l'encarregat de garantir que les lleis respectin la Constitució, incloent els drets fonamentals."
+  },
+  {
+    sc:"La <strong>Laura</strong> considera moralment incorrecte mentir, però avui ha mentit per protegir un amic. Sent un fort sentiment de culpa.",
+    q:"Quin tipus de norma ha incomplert la Laura?",
+    opts:["Una norma jurídica (pot ser multada)","Una norma social (rep desaprovació)","Una norma moral (la sanció és interna)","Una llei orgànica"],
+    ans:2,exp:"Les normes morals provenen de les conviccions personals. La seva sanció és interna (sentiment de culpa) o el judici dels altres, però no hi ha sanció legal."
+  },
+  {
+    sc:"El <strong>Govern</strong> vol regular de manera detallada com s'han d'implementar les mesures de seguretat laboral establertes en una llei.",
+    q:"Quin instrument jurídic és el més adequat per fer-ho?",
+    opts:["Una nova Constitució","Una llei orgànica","Un reglament","Una reforma del Senat"],
+    ans:2,exp:"Els reglaments serveixen precisament per concretar i detallar com s'apliquen les lleis en situacions específiques. Aquí s'usaria un reglament de seguretat laboral."
+  },
+  {
+    sc:"El <strong>Marc</strong> roba en una botiga. El detenen i és jutjat. El jutge aplica el Codi Penal i el condemna a una pena de presó.",
+    q:"Quina característica de les normes jurídiques explica que Marc hagi anat a presó?",
+    opts:["La generalitat","La moralitat","La coercibilitat","La voluntarietat"],
+    ans:2,exp:"La coercibilitat permet a l'Estat forçar el compliment de les normes i imposar sancions (com la presó) quan s'incompleixen."
+  },
+  {
+    sc:"Una amiga li pregunta a l'<strong>Alyson</strong>: 'Per qué hem d'estudiar Dret si és només per a advocats?'",
+    q:"Quina seria la millor resposta basada en el Tema 1?",
+    opts:["Té raó, el Dret és nomes per a professionals","El Dret regula la vida quotidiana de tothom: trànsit, treball, familia, compres...","Estudiem Dret nomes per aprovar","El Dret és una materia abstracta sense relació amb la vida"],
+    ans:1,exp:"El Dret regula molts aspectes de la vida quotidiana: normes de trànsit, relacions laborals, contractes, drets fonamentals... Tots som subjectes del Dret."
+  },
+  {
+    sc:"Un país té lleis aprovades pel seu parlament, però el govern sovint les ignora, empresona oponents polítics sense judici i els jutges son nomenats pel president per obeir-lo.",
+    q:"Quin principi fonamental NO es respecta en aquest país?",
+    opts:["El bicameralisme","L'Estat de Dret","La coercibilitat","La generalitat de les normes"],
+    ans:1,exp:"L'Estat de Dret exigeix que tothom (inclòs el govern) estigui sotmès a la llei i que hi hagi tribunals independents. Cap d'aquestes condicions es compleix en aquest país."
+  },
+];
+
+const CMAP_DATA = [
+  {left:"Constitució", relation:"és controlada per", right:["el Tribunal Constitucional","el Senat","el Govern","el Congrés"], ans:0},
+  {left:"Normes Jurídiques", relation:"es caracteritzen per", right:["voluntarietat, generalitat, coercibilitat","generalitat, obligatorietat, coercibilitat","moralitat, territorialitat, flexibilitat","popularitat, equitat, autonomia"], ans:1},
+  {left:"El Senat", relation:"serveix per", right:["elaborar reglaments","aprovar pressupostos","revisar lleis i representar territoris","controlar el Govern"], ans:2},
+  {left:"Lleis Orgàniques", relation:"regulen", right:["normes de trànsit","contractes privats","drets fonamentals i sistema electoral","pressupostos de l'Estat"], ans:2},
+  {left:"Reglaments", relation:"en la jerarquia normativa, estan per sota de", right:["altres reglaments","totes les lleis","les normes morals","la pressió social"], ans:1},
+  {left:"Normes Socials", relation:"a diferència de les jurídiques, son sancionades per", right:["multes econòmiques","penes de presó","la pressió del grup social","el Tribunal Constitucional"], ans:2},
+  {left:"Estat de Dret", relation:"garanteix que", right:["nomes els ciutadans compleixen les lleis","el govern actua sense control","tothom, inclòs el govern, està sotmès a la llei","els tribunals obeeixen al govern"], ans:2},
+  {left:"Bicameralisme", relation:"a Espanya, es compon de", right:["Congrés i Tribunal Constitucional","Congrés dels Diputats i Senat","Govern i Parlament","Senat i Tribunal Suprem"], ans:1},
+];
+
+const DND_ALL = [
+  {text:"Pagar multa per excés de velocitat",type:"Jurídica"},
+  {text:"Sentir culpa per no dir la veritat",type:"Moral"},
+  {text:"Fer cua per esperar el teu torn",type:"Social"},
+  {text:"Declarar la renda cada any",type:"Jurídica"},
+  {text:"Cedir el seient a una persona gran",type:"Social"},
+  {text:"Ajudar un amic perquè és el correcte",type:"Moral"},
+  {text:"Anar a presó per un robatori",type:"Jurídica"},
+  {text:"Saludar quan entres a una botiga",type:"Social"},
+  {text:"No robar per sentit d'honestedat personal",type:"Moral"},
+  {text:"Respectar els semàfors en vermell",type:"Jurídica"},
+  {text:"Parlar amb respecte amb tothom",type:"Social"},
+  {text:"Ajudar als necessitats sense cap obligació legal",type:"Moral"},
+  {text:"Portar el cinturó de seguretat",type:"Jurídica"},
+  {text:"No interrompre quan parla algú",type:"Social"},
+  {text:"Actuar honestament als negocis per valors propis",type:"Moral"},
+];
+
+const PYR_DATA = [
+  {text:"Constitució",level:0,desc:"Norma fonamental (1978)"},
+  {text:"Lleis Orgàniques",level:1,desc:"Drets fonamentals"},
+  {text:"Lleis Ordinàries",level:2,desc:"Educació, sanitat..."},
+  {text:"Reglaments",level:3,desc:"Elaborats pel govern"},
+];
+
+const SS_ALL = [
+  {def:"El conjunt de normes que regulen el comportament.", words:["El","conjunt","de","normes","que","regulen","el","comportament"]},
+  {def:"Capacitat de l'Estat per forçar el compliment de les normes jurídiques.", words:["Capacitat","de","l'Estat","per","forçar","el","compliment","de","les","normes","jurídiques"]},
+  {def:"Sistema on tothom, inclòs el govern, és sotmès a la llei.", words:["Sistema","on","tothom","inclòs","el","govern","és","sotmès","a","la","llei"]},
+  {def:"Les lleis s'apliquen igual a totes les persones en situació semblant.", words:["Les","lleis","s'apliquen","igual","a","totes","les","persones","en","situació","semblant"]},
+  {def:"Normes no escrites que es mantenen per la pressió del grup social.", words:["Normes","no","escrites","que","es","mantenen","per","la","pressió","del","grup","social"]},
+  {def:"La Constitució és la norma fonamental i de rang superior de l'Estat.", words:["La","Constitució","és","la","norma","fonamental","i","de","rang","superior","de","l'Estat"]},
+  {def:"El Senat revisa les lleis i representa els interessos dels territoris.", words:["El","Senat","revisa","les","lleis","i","representa","els","interessos","dels","territoris"]},
+  {def:"Les normes morals provenen de les conviccions personals de cada individu.", words:["Les","normes","morals","provenen","de","les","conviccions","personals","de","cada","individu"]},
+  {def:"Els reglaments concreten com s'apliquen les lleis aprovades pel parlament.", words:["Els","reglaments","concreten","com","s'apliquen","les","lleis","aprovades","pel","parlament"]},
+  {def:"Per la jerarquia, una norma inferior no pot contradir una norma superior.", words:["Per","la","jerarquia","una","norma","inferior","no","pot","contradir","una","norma","superior"]},
+];
+
+const TOPICS_MAP = {
+  "Concepte i necessitat del Dret": [0,1,2],
+  "Funcions del Dret": [3,4,5],
+  "Tipus de normes": [6,7,8,9,10,11],
+  "Característiques normes jurídiques": [12,13,14],
+  "Institucions legislatives": [15,16,17,18,19,20],
+  "Jerarquia normativa": [21,22,23,24,25,26],
+  "Estat de Dret": [27,28,29],
+};
+
+// ============================= STATE =============================
+let G = {
+  scores:{daily:0,flashcards:0,speedquiz:0,truefalse:0,fillin:0,scramble:0,cases:0,cmap:0,dragdrop:0,pyramid:0,sortwords:0},
+  done:{daily:false,flashcards:false,speedquiz:false,truefalse:false,fillin:false,scramble:false,cases:false,cmap:false,dragdrop:false,pyramid:false,sortwords:false},
+  errors:{},topicErrors:{},
+  streak:0,lastStudied:'',xp:0,
+  missionProgress:0,
+  // SRS
+  srsData:{}, // fcIdx -> {nextDate, interval, ease}
+  // game states
+  fc:{queue:[],idx:0,flipped:false},
+  sq:{idx:0,score:0,lives:3,timer:null,t:15},
+  tf:{idx:0,score:0},
+  fitb:{idx:0,score:0,sel:null},
+  ws:{idx:0,score:0,placed:[],shuffled:[]},
+  cs:{idx:0,score:0},
+  cm:{score:0},
+  dnd:{score:0},pyr:{score:0},
+  ss:{idx:0,score:0,assembled:[]},
+  daily:{idx:0,score:0,qs:[]},
+};
+let dndDrag=null,pyrDrag=null;
+
+const GAME_LIST = [
+  {id:'flashcards',icon:'🃏',name:'Flashcards SRS',desc:'Repetició espaciada intel·ligent',color:'--pu'},
+  {id:'speedquiz',icon:'⚡',name:'Speed Quiz',desc:'20 preguntes contra el rellotge',color:'--cy'},
+  {id:'truefalse',icon:'✅',name:'Veritat o Fals',desc:'18 afirmacions amb explicació',color:'--gr'},
+  {id:'fillin',icon:'✏️',name:'Omple els Buits',desc:'15 frases del temari',color:'--or'},
+  {id:'scramble',icon:'🔤',name:'Desxifra el Terme',desc:'Reconstrueix els conceptes clau',color:'--cy'},
+  {id:'cases',icon:'⚖️',name:'Casos Pràctics',desc:'10 situacions reals a analitzar',color:'--go'},
+  {id:'cmap',icon:'🗺️',name:'Mapa Conceptual',desc:'Relaciona conceptes entre si',color:'--pu'},
+  {id:'dragdrop',icon:'🧩',name:'Classifica Normes',desc:'Arrossega al tipus correcte',color:'--ro'},
+  {id:'pyramid',icon:'🏛️',name:'Piràmide Normativa',desc:'Ordena la jerarquia legal',color:'--go'},
+  {id:'sortwords',icon:'🔀',name:'Ordena la Definició',desc:'Reconstrueix frases clau',color:'--pu'},
+];
+
+// ============================= PERSIST =============================
+function save(){
+  try{localStorage.setItem('aly3',JSON.stringify({scores:G.scores,done:G.done,errors:G.errors,topicErrors:G.topicErrors,streak:G.streak,lastStudied:G.lastStudied,xp:G.xp,srsData:G.srsData,missionProgress:G.missionProgress}));}catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('aly3')||'{}');
+    if(d.scores)G.scores=Object.assign(G.scores,d.scores);
+    if(d.done)G.done=Object.assign(G.done,d.done);
+    if(d.errors)G.errors=d.errors;
+    if(d.topicErrors)G.topicErrors=d.topicErrors;
+    if(d.streak)G.streak=d.streak;
+    if(d.lastStudied)G.lastStudied=d.lastStudied;
+    if(d.xp)G.xp=d.xp;
+    if(d.srsData)G.srsData=d.srsData;
+    if(d.missionProgress)G.missionProgress=d.missionProgress;
+    const today=new Date().toDateString();
+    const yest=new Date(Date.now()-86400000).toDateString();
+    if(G.lastStudied===today){}
+    else if(G.lastStudied===yest){G.streak++;G.lastStudied=today;}
+    else{G.streak=1;G.lastStudied=today;}
+    save();
+  }catch(e){}
+}
+
+// ============================= SCREENS =============================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='mastery')buildMastery();
+}
+function goHome(){
+  clearInterval(G.sq.timer);
+  updateHome();
+  showScreen('welcome');
+}
+function startGame(id){
+  clearInterval(G.sq.timer);
+  const inits={flashcards:initFC,speedquiz:initSQ,truefalse:initTF,fillin:initFITB,scramble:initWS,cases:initCS,cmap:initCM,dragdrop:initDND,pyramid:initPYR,sortwords:initSS,daily:initDaily};
+  if(inits[id])inits[id]();
+  showScreen(id);
+}
+
+function updateHome(){
+  const done=Object.values(G.done).filter(Boolean).length;
+  const scores=Object.values(G.scores).filter(v=>v>0);
+  const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+  const stars=Object.values(G.scores).reduce((a,b)=>a+(b>=90?3:b>=70?2:b>0?1:0),0);
+  document.getElementById('st-done').textContent=`${done}/${GAME_LIST.length+1}`;
+  document.getElementById('st-avg').textContent=avg?avg+'%':'—';
+  document.getElementById('st-stars').textContent=`⭐${stars}`;
+  document.getElementById('sc-streak').textContent=G.streak;
+  document.getElementById('sc-xp').textContent=G.xp;
+  document.getElementById('sc-icon').textContent=G.streak>5?'🔥':G.streak>2?'✨':G.streak>0?'⚡':'💤';
+  // mission
+  const mp=Math.min(G.missionProgress,3);
+  document.getElementById('mission-fill').style.width=(mp/3*100)+'%';
+  document.getElementById('mission-title').textContent=mp>=3?'✅ Missió completada!':'🎯 Missió del dia';
+  document.getElementById('mission-desc').textContent=mp>=3?'Fantàstic, Alyson! Torna demà per una nova missió.':mp===0?'Completa 3 activitats avui':`${mp}/3 activitats completades`;
+  // daily status
+  document.getElementById('daily-status').textContent=G.done.daily?'✅ Completat avui':'5 preguntes sorpresa — Fes-ho primer!';
+  // SRS alert
+  const dueCount=FC_ALL.filter((_,i)=>{
+    const d=G.srsData[i];
+    if(!d)return true;
+    return new Date(d.nextDate)<=new Date();
+  }).length;
+  const srsel=document.getElementById('sr-alert');
+  if(dueCount>5&&done>0){
+    srsel.classList.add('show');
+    document.getElementById('sr-alert-text').textContent=`Tens ${dueCount} tarjetes pendents de repàs programat`;
+  } else {srsel.classList.remove('show');}
+  buildGamesGrid();
+}
+
+function buildGamesGrid(){
+  const g=document.getElementById('games-grid');
+  g.innerHTML='';
+  GAME_LIST.forEach(gm=>{
+    const isDone=G.done[gm.id];
+    const stars=G.scores[gm.id]>=90?3:G.scores[gm.id]>=70?2:G.scores[gm.id]>0?1:0;
+    const el=document.createElement('div');
+    el.className='game-tile'+(isDone?' done':'');
+    el.style.setProperty('--pu-glow',`rgba(var(${gm.color}-rgb,139,92,246),.15)`);
+    el.innerHTML=`<div class="gt-icon">${gm.icon}</div>
+      <div class="gt-name">${gm.name}</div>
+      <div class="gt-desc">${gm.desc}</div>
+      ${isDone?`<div class="gt-stars">${'⭐'.repeat(stars)}</div><div class="gt-score">${G.scores[gm.id]} pts</div>`:''}`;
+    el.onclick=()=>startGame(gm.id);
+    g.appendChild(el);
+  });
+}
+
+// ============================= COMPLETE =============================
+function completeGame(id,score){
+  clearInterval(G.sq.timer);
+  G.scores[id]=score;
+  G.done[id]=true;
+  G.xp+=Math.round(score*.8)+20;
+  G.missionProgress=Math.min(3,(G.missionProgress||0)+1);
+  save();
+  showResult(id,score);
+  if(score>=90)launchConfetti();
+}
+
+function showResult(id,score){
+  const stars=score>=90?3:score>=70?2:score>0?1:0;
+  const gm=GAME_LIST.find(g=>g.id===id)||{name:id};
+  document.getElementById('res-emoji').textContent=score>=90?'🏆':score>=70?'🎉':'💪';
+  document.getElementById('res-title').textContent=score>=90?'Excel·lent, Alyson!':score>=70?'Molt bé!':'Segueix!';
+  document.getElementById('res-sub').textContent=`Has completat: ${gm.name||id}`;
+  document.getElementById('res-stars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('res-stats').innerHTML=`
+    <div class="rs"><div class="rsv">${score}</div><div class="rsl">Punts</div></div>
+    <div class="rs"><div class="rsv">${stars}/3</div><div class="rsl">Estrelles</div></div>
+    <div class="rs"><div class="rsv">+${Math.round(score*.8)+20}</div><div class="rsl">XP guanyat</div></div>
+  `;
+  const medals=[];
+  if(score===100)medals.push({l:'💯 Perfecte!',on:true});
+  if(score>=90)medals.push({l:'🎯 Expert',on:true});
+  if(G.streak>=3)medals.push({l:`🔥 Racha ${G.streak}d`,on:true});
+  if(Object.values(G.done).filter(Boolean).length===GAME_LIST.length+1)medals.push({l:'🏅 Tot completat!',on:true});
+  document.getElementById('res-medals').innerHTML=medals.map(m=>`<div class="medal${m.on?' on':''}">${m.l}</div>`).join('');
+  const errs=(G.errors[id]||[]);
+  let ehtml='';
+  if(errs.length>0){
+    ehtml=`<div class="errors-box"><div class="eb-title">⚠️ Repassa aquests conceptes</div>${errs.slice(0,5).map(e=>`<div class="eb-item"><div class="eb-q">${e.q}</div><div class="eb-a">✅ ${e.a}</div></div>`).join('')}</div>`;
+  }
+  document.getElementById('res-errors').innerHTML=ehtml;
+  document.getElementById('res-retry').onclick=()=>startGame(id);
+  showScreen('result');
+}
+
+// ============================= TOAST =============================
+function toast(msg,type='tinfo'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className=`on ${type}`;
+  setTimeout(()=>el.className='',2200);
+}
+
+// ============================= DAILY CHALLENGE =============================
+function initDaily(){
+  G.daily.score=0;
+  // Mix from all question pools
+  const pool=[];
+  SQ_ALL.forEach((q,i)=>pool.push({type:'sq',data:q}));
+  TF_ALL.forEach((q,i)=>pool.push({type:'tf',data:q}));
+  G.daily.qs=pool.sort(()=>Math.random()-.5).slice(0,5);
+  G.daily.idx=0;
+  document.getElementById('daily-pts').textContent=0;
+  renderDaily();
+}
+function renderDaily(){
+  if(G.daily.idx>=G.daily.qs.length){completeGame('daily',G.daily.score*20);return;}
+  const item=G.daily.qs[G.daily.idx];
+  const prog=document.getElementById('daily-progress');
+  prog.innerHTML=G.daily.qs.map((_,i)=>`<div class="dp-dot ${i<G.daily.idx?'done':''} ${i===G.daily.idx?'cur':''}"></div>`).join('');
+  document.getElementById('daily-exp').className='daily-exp';
+  document.getElementById('daily-fb').textContent='';
+  if(item.type==='sq'){
+    const d=item.data;
+    document.getElementById('daily-q').textContent=d.q;
+    const opts=document.getElementById('daily-opts');
+    opts.innerHTML='';opts.style.display='grid';
+    d.opts.forEach((o,i)=>{
+      const el=document.createElement('div');
+      el.className='daily-opt';el.textContent=o;
+      el.onclick=()=>{
+        opts.querySelectorAll('.daily-opt').forEach(e=>e.classList.add('dis'));
+        el.classList.add(i===d.ans?'ok':'no');
+        if(i!==d.ans)opts.querySelectorAll('.daily-opt')[d.ans].classList.add('ok');
+        if(i===d.ans){G.daily.score++;document.getElementById('daily-pts').textContent=G.daily.score;}
+        const expEl=document.getElementById('daily-exp');
+        expEl.textContent=d.exp;expEl.className='daily-exp show';
+        G.daily.idx++;setTimeout(renderDaily,2000);
+      };
+      opts.appendChild(el);
+    });
+  } else {
+    const d=item.data;
+    document.getElementById('daily-q').textContent=d.s;
+    const opts=document.getElementById('daily-opts');
+    opts.innerHTML='';opts.style.display='grid';
+    [{label:'✅ VERITAT',val:true},{label:'❌ FALS',val:false}].forEach(o=>{
+      const el=document.createElement('div');
+      el.className='daily-opt';el.textContent=o.label;
+      el.onclick=()=>{
+        opts.querySelectorAll('.daily-opt').forEach(e=>e.classList.add('dis'));
+        el.classList.add(o.val===d.ans?'ok':'no');
+        if(o.val===d.ans){G.daily.score++;document.getElementById('daily-pts').textContent=G.daily.score;}
+        const expEl=document.getElementById('daily-exp');
+        expEl.textContent=d.exp;expEl.className='daily-exp show';
+        G.daily.idx++;setTimeout(renderDaily,2000);
+      };
+      opts.appendChild(el);
+    });
+  }
+}
+
+// ============================= FLASHCARDS SRS =============================
+function initFC(){
+  // Build queue: due cards first, then unseen
+  const today=new Date();
+  const due=[];const unseen=[];
+  FC_ALL.forEach((_,i)=>{
+    const d=G.srsData[i];
+    if(!d)unseen.push(i);
+    else if(new Date(d.nextDate)<=today)due.push(i);
+  });
+  G.fc.queue=[...due,...unseen.slice(0,15)];
+  if(G.fc.queue.length===0)G.fc.queue=FC_ALL.map((_,i)=>i).slice(0,10);
+  G.fc.idx=0;G.fc.flipped=false;
+  document.getElementById('fc-remain').textContent=G.fc.queue.length;
+  renderFC();
+}
+function renderFC(){
+  if(G.fc.idx>=G.fc.queue.length){
+    completeGame('flashcards',Math.min(100,70+G.fc.queue.length));return;
+  }
+  const ri=G.fc.queue[G.fc.idx];
+  const d=FC_ALL[ri];
+  document.getElementById('fc-q').textContent=d.q;
+  document.getElementById('fc-a').textContent=d.a;
+  document.getElementById('fc-cat-tag').innerHTML=`<span class="tag tpu">${d.cat}</span>`;
+  document.getElementById('fc-bar').style.width=(G.fc.idx/G.fc.queue.length*100)+'%';
+  document.getElementById('fc-remain').textContent=G.fc.queue.length-G.fc.idx;
+  document.getElementById('flashcard').classList.remove('flip');
+  G.fc.flipped=false;
+  document.getElementById('fc-srs-btns').style.display='none';
+  document.getElementById('fc-next-btn').style.display='block';
+  document.getElementById('fc-queue-info').textContent=`Carta ${G.fc.idx+1} de ${G.fc.queue.length}`;
+  const srs=G.srsData[ri];
+  if(srs)document.getElementById('fc-queue-info').textContent+=` · Interval: ${srs.interval||1} dia(es)`;
+  // dots
+  const dotsEl=document.getElementById('fc-dots');
+  dotsEl.innerHTML=G.fc.queue.slice(0,20).map((_,i)=>{
+    const sd=G.srsData[G.fc.queue[i]];
+    const cls=i<G.fc.idx?(sd&&sd.ease>2?'s':'r'):i===G.fc.idx?'cur':'';
+    return `<div class="fc-dot ${cls}"></div>`;
+  }).join('');
+}
+function fcFlip(){
+  G.fc.flipped=!G.fc.flipped;
+  document.getElementById('flashcard').classList.toggle('flip',G.fc.flipped);
+  if(G.fc.flipped){
+    document.getElementById('fc-srs-btns').style.display='block';
+    document.getElementById('fc-next-btn').style.display='none';
+  }
+}
+function fcNext(){
+  document.getElementById('flashcard').classList.add('flip');
+  G.fc.flipped=true;
+  document.getElementById('fc-srs-btns').style.display='block';
+  document.getElementById('fc-next-btn').style.display='none';
+}
+function fcRate(ease){
+  const ri=G.fc.queue[G.fc.idx];
+  const srs=G.srsData[ri]||{interval:1,ease:2.5};
+  const intervals={4:srs.interval*Math.max(1.3,srs.ease),3:srs.interval*1.2,2:1,1:0.5};
+  const newInterval=Math.max(1,Math.round(intervals[ease]||1));
+  const next=new Date();next.setDate(next.getDate()+newInterval);
+  G.srsData[ri]={interval:newInterval,ease:Math.max(1.3,srs.ease+(ease===4?.1:ease===3?0:ease===2?-.15:-.3)),nextDate:next.toISOString()};
+  if(ease===1)G.fc.queue.push(ri); // repeat today
+  save();
+  G.fc.idx++;
+  document.getElementById('flashcard').classList.remove('flip');
+  G.fc.flipped=false;
+  setTimeout(renderFC,150);
+}
+
+// ============================= SPEED QUIZ =============================
+function initSQ(){
+  G.sq={idx:0,score:0,lives:3,timer:null,t:15};
+  G.errors.speedquiz=[];
+  document.getElementById('sq-score').textContent=0;
+  renderHearts('sq-hearts');renderSQ();
+}
+function renderHearts(id){
+  document.getElementById(id).innerHTML=[0,1,2].map(i=>`<span class="heart ${i>=G.sq.lives?'lost':''}">❤️</span>`).join('');
+}
+function renderSQ(){
+  if(G.sq.idx>=SQ_ALL.length){completeGame('speedquiz',Math.round(G.sq.score));return;}
+  const d=SQ_ALL[G.sq.idx];
+  document.getElementById('sq-q').textContent=d.q;
+  document.getElementById('sq-qnum').textContent=`${G.sq.idx+1}/${SQ_ALL.length}`;
+  document.getElementById('sq-bar').style.width=(G.sq.idx/SQ_ALL.length*100)+'%';
+  document.getElementById('sq-fb').textContent='';
+  document.getElementById('sq-exp').className='sq-exp';
+  const opts=document.getElementById('sq-opts');opts.innerHTML='';
+  d.opts.forEach((o,i)=>{
+    const el=document.createElement('div');el.className='sq-opt';el.textContent=o;
+    el.onclick=()=>sqAns(i);opts.appendChild(el);
+  });
+  startSQTimer();
+}
+function startSQTimer(){
+  clearInterval(G.sq.timer);G.sq.t=15;updSQTimer();
+  G.sq.timer=setInterval(()=>{G.sq.t--;updSQTimer();if(G.sq.t<=0){clearInterval(G.sq.timer);sqAns(-1);}},1000);
+}
+function updSQTimer(){
+  document.getElementById('sq-timer').textContent=G.sq.t;
+  const off=213.6*(1-G.sq.t/15);
+  document.getElementById('sq-ring').style.strokeDashoffset=off;
+  document.getElementById('sq-ring').style.stroke=G.sq.t>8?'var(--cy)':G.sq.t>4?'var(--go)':'var(--ro)';
+}
+function sqAns(idx){
+  clearInterval(G.sq.timer);
+  const d=SQ_ALL[G.sq.idx];
+  document.querySelectorAll('.sq-opt').forEach(o=>o.classList.add('dis'));
+  const fb=document.getElementById('sq-fb');
+  const exp=document.getElementById('sq-exp');
+  if(idx===d.ans){
+    document.querySelectorAll('.sq-opt')[idx].classList.add('ok');
+    const pts=Math.max(8,G.sq.t*5);G.sq.score+=pts;
+    document.getElementById('sq-score').textContent=G.sq.score;
+    fb.textContent=`✅ +${pts} pts!`;fb.className='fb fgood pop';
+  } else {
+    if(idx>=0)document.querySelectorAll('.sq-opt')[idx].classList.add('no');
+    document.querySelectorAll('.sq-opt')[d.ans].classList.add('ok');
+    G.sq.lives--;renderHearts('sq-hearts');
+    fb.textContent=`❌ Era: "${d.opts[d.ans]}"`;fb.className='fb fbad shake';
+    (G.errors.speedquiz=G.errors.speedquiz||[]).push({q:d.q,a:d.opts[d.ans]});
+    if(G.sq.lives<=0){setTimeout(()=>completeGame('speedquiz',Math.round(G.sq.score)),1600);return;}
+  }
+  exp.textContent=d.exp;exp.className='sq-exp show';
+  G.sq.idx++;setTimeout(renderSQ,2200);
+}
+
+// ============================= TRUE/FALSE =============================
+function initTF(){
+  G.tf={idx:0,score:0};G.errors.truefalse=[];
+  document.getElementById('tf-score').textContent=0;renderTF();
+}
+function renderTF(){
+  if(G.tf.idx>=TF_ALL.length){completeGame('truefalse',Math.round(G.tf.score/TF_ALL.length*100));return;}
+  const d=TF_ALL[G.tf.idx];
+  document.getElementById('tf-stmt').textContent=d.s;
+  document.getElementById('tf-num').textContent=`Afirmació ${G.tf.idx+1}/${TF_ALL.length}`;
+  document.getElementById('tf-bar').style.width=(G.tf.idx/TF_ALL.length*100)+'%';
+  document.getElementById('tf-fb').textContent='';
+  document.getElementById('tf-exp').className='tf-exp';
+  const t=document.getElementById('tfT'),f=document.getElementById('tfF');
+  t.className='tf-btn t';f.className='tf-btn f';
+  t.onclick=()=>tfAns(true);f.onclick=()=>tfAns(false);
+}
+function tfAns(ans){
+  const d=TF_ALL[G.tf.idx];
+  const t=document.getElementById('tfT'),f=document.getElementById('tfF');
+  t.classList.add('dis');f.classList.add('dis');t.onclick=null;f.onclick=null;
+  const ok=ans===d.ans;
+  (ans?t:f).classList.add(ok?'ok':'no');
+  if(!ok)(ans?f:t).classList.add('ok');
+  if(ok){G.tf.score++;document.getElementById('tf-score').textContent=G.tf.score;document.getElementById('tf-fb').className='fb fgood pop';document.getElementById('tf-fb').textContent='✅ Correcte!';}
+  else{document.getElementById('tf-fb').className='fb fbad shake';document.getElementById('tf-fb').textContent='❌ Incorrecte!';(G.errors.truefalse=G.errors.truefalse||[]).push({q:d.s,a:d.ans?'VERITAT':'FALS'});}
+  document.getElementById('tf-exp').textContent=d.exp;document.getElementById('tf-exp').className='tf-exp show';
+  G.tf.idx++;setTimeout(renderTF,2100);
+}
+
+// ============================= FILL IN BLANK =============================
+function initFITB(){
+  G.fitb={idx:0,score:0,sel:null};G.errors.fillin=[];
+  document.getElementById('fitb-score').textContent=0;renderFITB();
+}
+function renderFITB(){
+  if(G.fitb.idx>=FITB_ALL.length){completeGame('fillin',Math.round(G.fitb.score/FITB_ALL.length*100));return;}
+  const d=FITB_ALL[G.fitb.idx];G.fitb.sel=null;
+  document.getElementById('fitb-num').textContent=`Frase ${G.fitb.idx+1}/${FITB_ALL.length}`;
+  document.getElementById('fitb-bar').style.width=(G.fitb.idx/FITB_ALL.length*100)+'%';
+  document.getElementById('fitb-fb').textContent='';
+  document.getElementById('fitb-card').innerHTML=d.s.replace('_____',`<input class="fitb-blank" id="fitb-inp" placeholder="..." readonly/>`);
+  const chips=document.getElementById('fitb-chips');chips.innerHTML='';
+  [...d.opts].sort(()=>Math.random()-.5).forEach(w=>{
+    const el=document.createElement('div');el.className='fitb-chip';el.textContent=w;
+    el.onclick=()=>{document.querySelectorAll('.fitb-chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');G.fitb.sel=w;const inp=document.getElementById('fitb-inp');if(inp)inp.value=w;};
+    chips.appendChild(el);
+  });
+}
+function fitbCheck(){
+  if(!G.fitb.sel)return;
+  const d=FITB_ALL[G.fitb.idx];const inp=document.getElementById('fitb-inp');
+  const ok=G.fitb.sel.toLowerCase()===d.blank.toLowerCase();
+  if(ok){G.fitb.score++;document.getElementById('fitb-score').textContent=G.fitb.score;document.getElementById('fitb-fb').className='fb fgood pop';document.getElementById('fitb-fb').textContent='✅ Correcte!';if(inp)inp.classList.add('ok');}
+  else{document.getElementById('fitb-fb').className='fb fbad';document.getElementById('fitb-fb').textContent=`❌ Era: "${d.blank}"`;if(inp)inp.classList.add('no');(G.errors.fillin=G.errors.fillin||[]).push({q:d.s,a:d.blank});}
+  G.fitb.idx++;setTimeout(renderFITB,1700);
+}
+function fitbSkip(){G.fitb.idx++;renderFITB();}
+
+// ============================= WORD SCRAMBLE =============================
+function initWS(){
+  G.ws={idx:0,score:0};G.errors.scramble=[];
+  document.getElementById('ws-score').textContent=0;renderWS();
+}
+function renderWS(){
+  if(G.ws.idx>=WS_ALL.length){completeGame('scramble',Math.round(G.ws.score/WS_ALL.length*100));return;}
+  const d=WS_ALL[G.ws.idx];
+  document.getElementById('ws-num').textContent=`${G.ws.idx+1}/${WS_ALL.length}`;
+  document.getElementById('ws-bar').style.width=(G.ws.idx/WS_ALL.length*100)+'%';
+  document.getElementById('ws-def').textContent=d.def;
+  document.getElementById('ws-fb').textContent='';
+  G.ws.placed=[];
+  const word=d.word.toUpperCase();
+  let units=d.multiword?word.split(' '):word.split('');
+  G.ws.units=units;
+  G.ws.shuffled=[...units].sort(()=>Math.random()-.5);
+  renderWSSlots();renderWSLetters();
+}
+function renderWSSlots(){
+  const d=WS_ALL[G.ws.idx];const slots=document.getElementById('ws-assembled');
+  slots.innerHTML='';
+  const word=d.word.toUpperCase();
+  const units=d.multiword?word.split(' '):word.split('');
+  units.forEach((_,i)=>{
+    const el=document.createElement('div');
+    if(i<G.ws.placed.length){el.className='ws-slot filled';el.textContent=G.ws.placed[i];el.onclick=()=>wsRemove(i);}
+    else{el.className='ws-slot empty-slot';el.textContent='__';}
+    slots.appendChild(el);
+  });
+}
+function renderWSLetters(){
+  const letters=document.getElementById('ws-letters');letters.innerHTML='';
+  G.ws.shuffled.forEach((l,i)=>{
+    const used=G.ws.placed.includes(l)&&G.ws.placed.filter(x=>x===l).length>=G.ws.shuffled.filter(x=>x===l).length;
+    const el=document.createElement('div');
+    el.className='ws-letter'+(used?' used':'');el.textContent=l;
+    el.onclick=()=>{if(!used){G.ws.placed.push(l);renderWSSlots();renderWSLetters();}};
+    letters.appendChild(el);
+  });
+}
+function wsRemove(i){G.ws.placed.splice(i,1);renderWSSlots();renderWSLetters();}
+function wsClear(){G.ws.placed=[];renderWSSlots();renderWSLetters();}
+function wsCheck(){
+  const d=WS_ALL[G.ws.idx];
+  const target=d.word.toUpperCase();
+  const units=d.multiword?target.split(' '):target.split('');
+  if(G.ws.placed.length<units.length){toast('Omple tots els espais!','tbad');return;}
+  const assembled=G.ws.placed.join(d.multiword?' ':'');
+  const ok=assembled.toUpperCase()===target;
+  const slotEls=document.getElementById('ws-assembled').querySelectorAll('.ws-slot');
+  slotEls.forEach(el=>el.classList.add(ok?'ok-slot':'bad-slot'));
+  const fb=document.getElementById('ws-fb');
+  if(ok){G.ws.score++;document.getElementById('ws-score').textContent=G.ws.score;fb.className='fb fgood pop';fb.textContent='✅ Perfecte!';}
+  else{fb.className='fb fbad';fb.textContent=`❌ Era: "${d.word.toUpperCase()}"`;(G.errors.scramble=G.errors.scramble||[]).push({q:d.def,a:d.word});}
+  G.ws.idx++;setTimeout(renderWS,1800);
+}
+
+// ============================= CASE STUDY =============================
+function initCS(){
+  G.cs={idx:0,score:0};G.errors.cases=[];
+  document.getElementById('cs-score').textContent=0;renderCS();
+}
+function renderCS(){
+  if(G.cs.idx>=CASES_ALL.length){completeGame('cases',Math.round(G.cs.score/CASES_ALL.length*100));return;}
+  const d=CASES_ALL[G.cs.idx];
+  document.getElementById('cs-num').textContent=`${G.cs.idx+1}/${CASES_ALL.length}`;
+  document.getElementById('cs-bar').style.width=(G.cs.idx/CASES_ALL.length*100)+'%';
+  document.getElementById('cs-scenario').innerHTML=d.sc;
+  document.getElementById('cs-question').textContent=d.q;
+  document.getElementById('cs-fb').textContent='';
+  document.getElementById('cs-exp').className='case-exp';
+  const opts=document.getElementById('cs-opts');opts.innerHTML='';
+  d.opts.forEach((o,i)=>{
+    const el=document.createElement('div');el.className='case-opt';el.textContent=o;
+    el.onclick=()=>{
+      document.querySelectorAll('.case-opt').forEach(e=>e.classList.add('dis'));
+      el.classList.add(i===d.ans?'ok':'no');
+      if(i!==d.ans)opts.querySelectorAll('.case-opt')[d.ans].classList.add('ok');
+      if(i===d.ans){G.cs.score++;document.getElementById('cs-score').textContent=G.cs.score;document.getElementById('cs-fb').className='fb fgood pop';document.getElementById('cs-fb').textContent='✅ Molt bé!';}
+      else{document.getElementById('cs-fb').className='fb fbad';document.getElementById('cs-fb').textContent='❌ Incorrecte';(G.errors.cases=G.errors.cases||[]).push({q:d.q,a:d.opts[d.ans]});}
+      const exp=document.getElementById('cs-exp');exp.textContent=d.exp;exp.className='case-exp show';
+      G.cs.idx++;setTimeout(renderCS,2300);
+    };
+    opts.appendChild(el);
+  });
+}
+
+// ============================= CONCEPT MAP =============================
+function initCM(){
+  G.cm={score:0};G.errors.cmap=[];
+  document.getElementById('cm-score').textContent=0;
+  const pairs=document.getElementById('cmap-pairs');pairs.innerHTML='';
+  CMAP_DATA.forEach((item,i)=>{
+    const row=document.createElement('div');row.className='cmap-row';
+    const shuffled=[...item.right].sort(()=>Math.random()-.5);
+    row.innerHTML=`<div class="cmap-left">${item.left}<br><small style="color:var(--mu);font-size:.7rem;font-weight:500">${item.relation}</small></div>
+      <div class="cmap-arrow">→</div>
+      <select class="cmap-select" id="cm-sel-${i}">
+        <option value="">Selecciona...</option>
+        ${shuffled.map(o=>`<option value="${o}">${o}</option>`).join('')}
+      </select>`;
+    pairs.appendChild(row);
+  });
+  document.getElementById('cm-fb').textContent='';
+}
+function cmCheck(){
+  let ok=0;G.errors.cmap=[];
+  CMAP_DATA.forEach((item,i)=>{
+    const sel=document.getElementById(`cm-sel-${i}`);
+    if(!sel)return;
+    if(sel.value===item.right[item.ans]){ok++;sel.className='cmap-select ok';}
+    else{sel.className='cmap-select no';(G.errors.cmap=G.errors.cmap||[]).push({q:`${item.left} ${item.relation}`,a:item.right[item.ans]});}
+  });
+  const pct=Math.round(ok/CMAP_DATA.length*100);
+  G.cm.score=pct;document.getElementById('cm-score').textContent=pct;
+  const fb=document.getElementById('cm-fb');
+  fb.textContent=`${ok}/${CMAP_DATA.length} correctes (${pct}%)`;
+  fb.className='fb '+(pct>=70?'fgood':'fbad');
+  setTimeout(()=>completeGame('cmap',pct),2000);
+}
+
+// ============================= DRAG & DROP =============================
+function initDND(){
+  G.dnd={score:0};dndDrag=null;
+  document.getElementById('dnd-score').textContent=0;
+  document.getElementById('dnd-fb').textContent='';
+  const pool=document.getElementById('dnd-pool');pool.innerHTML='';
+  const zones=document.getElementById('dnd-zones');zones.innerHTML='';
+  const types=['Jurídica','Social','Moral'];
+  const colors={Jurídica:'tpu',Social:'tcy',Moral:'tro'};
+  types.forEach(type=>{
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div class="dnd-zone-hd"><span class="tag ${colors[type]}">${type==='Jurídica'?'⚖️ Jurídica':type==='Social'?'🤝 Social':'💭 Moral'}</span></div>
+      <div class="dnd-zone" id="dz-${type}" data-type="${type}"></div>`;
+    zones.appendChild(wrap);
+    const z=document.getElementById(`dz-${type}`);
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(dndDrag)z.appendChild(dndDrag);dndDrag=null;});
+  });
+  [...DND_ALL].sort(()=>Math.random()-.5).forEach((item,i)=>{
+    const el=document.createElement('div');el.className='dnd-item';el.textContent=item.text;
+    el.draggable=true;el.dataset.type=item.type;
+    el.addEventListener('dragstart',()=>{dndDrag=el;el.classList.add('dragging');});
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+    pool.appendChild(el);
+  });
+}
+function dndCheck(){
+  let ok=0;G.errors.dragdrop=[];
+  ['Jurídica','Social','Moral'].forEach(type=>{
+    document.getElementById(`dz-${type}`).querySelectorAll('.dnd-item').forEach(it=>{
+      if(it.dataset.type===type){ok++;it.classList.add('cpok');}
+      else{it.classList.add('cpno');(G.errors.dragdrop=G.errors.dragdrop||[]).push({q:it.textContent,a:'Norma '+it.dataset.type});}
+    });
+  });
+  const pct=Math.round(ok/DND_ALL.length*100);
+  const fb=document.getElementById('dnd-fb');fb.textContent=`${ok}/${DND_ALL.length} (${pct}%)`;fb.className='fb '+(pct>=70?'fgood':'fbad');
+  setTimeout(()=>completeGame('dragdrop',pct),2000);
+}
+
+// ============================= PYRAMID =============================
+function initPYR(){
+  G.pyr={score:0};pyrDrag=null;
+  document.getElementById('pyr-score').textContent=0;
+  document.getElementById('pyr-fb').textContent='';
+  const pool=document.getElementById('pyr-pool');pool.innerHTML='';
+  const levels=document.getElementById('pyr-levels');levels.innerHTML='';
+  PYR_DATA.forEach((item,i)=>{
+    const row=document.createElement('div');row.className='pyr-row';
+    row.innerHTML=`<div class="pyr-badge">Nivell ${i+1}</div>
+      <div class="pyr-slot" id="ps${i}" data-lv="${i}">← Deixa aquí</div>`;
+    levels.appendChild(row);
+    const sl=document.getElementById(`ps${i}`);
+    sl.addEventListener('dragover',e=>{e.preventDefault();sl.classList.add('over');});
+    sl.addEventListener('dragleave',()=>sl.classList.remove('over'));
+    sl.addEventListener('drop',e=>{
+      e.preventDefault();sl.classList.remove('over');
+      if(!pyrDrag)return;
+      const ex=sl.querySelector('.pyr-item');if(ex)document.getElementById('pyr-pool').appendChild(ex);
+      sl.textContent='';sl.appendChild(pyrDrag);sl.classList.add('full');pyrDrag=null;
+    });
+  });
+  [...PYR_DATA].sort(()=>Math.random()-.5).forEach(item=>{
+    const el=document.createElement('div');el.className='pyr-item';el.dataset.lv=item.level;
+    el.innerHTML=`${item.text}<br><small style="font-size:.7rem;opacity:.55;font-weight:400">${item.desc}</small>`;
+    el.draggable=true;el.addEventListener('dragstart',()=>pyrDrag=el);
+    pool.appendChild(el);
+  });
+}
+function pyrCheck(){
+  let ok=0;G.errors.pyramid=[];
+  PYR_DATA.forEach((_,i)=>{
+    const sl=document.getElementById(`ps${i}`);const it=sl.querySelector('.pyr-item');
+    if(it&&parseInt(it.dataset.lv)===i){ok++;it.classList.add('cpok');}
+    else if(it){it.classList.add('cpno');(G.errors.pyramid=G.errors.pyramid||[]).push({q:`Nivell ${i+1}`,a:PYR_DATA[i].text});}
+  });
+  const pct=Math.round(ok/PYR_DATA.length*100);
+  document.getElementById('pyr-fb').textContent=`${ok}/${PYR_DATA.length} correctes!`;
+  document.getElementById('pyr-fb').className='fb '+(pct>=75?'fgood':'fbad');
+  setTimeout(()=>completeGame('pyramid',pct),1800);
+}
+
+// ============================= SORT WORDS =============================
+function initSS(){
+  G.ss={idx:0,score:0,assembled:[]};G.errors.sortwords=[];
+  document.getElementById('ss-score').textContent=0;renderSS();
+}
+function renderSS(){
+  if(G.ss.idx>=SS_ALL.length){completeGame('sortwords',Math.round(G.ss.score/SS_ALL.length*100));return;}
+  const d=SS_ALL[G.ss.idx];G.ss.assembled=[];
+  document.getElementById('ss-num').textContent=`${G.ss.idx+1}/${SS_ALL.length}`;
+  document.getElementById('ss-bar').style.width=(G.ss.idx/SS_ALL.length*100)+'%';
+  document.getElementById('ss-def').textContent=`Terme: definició a construir`;
+  document.getElementById('ss-fb').textContent='';
+  G.ss.shuffled=[...d.words].sort(()=>Math.random()-.5);
+  renderSSAssembled();renderSSWords();
+}
+function renderSSAssembled(){
+  const el=document.getElementById('ss-assembled');el.innerHTML='';
+  G.ss.assembled.forEach((w,i)=>{
+    const wd=document.createElement('div');wd.className='ss-word placed';wd.textContent=w;
+    wd.onclick=()=>{G.ss.assembled.splice(i,1);renderSSAssembled();renderSSWords();};
+    el.appendChild(wd);
+  });
+}
+function renderSSWords(){
+  const el=document.getElementById('ss-words');el.innerHTML='';
+  G.ss.shuffled.forEach(w=>{
+    const usedCount=G.ss.assembled.filter(x=>x===w).length;
+    const totalCount=G.ss.shuffled.filter(x=>x===w).length;
+    const used=usedCount>=totalCount;
+    const wd=document.createElement('div');wd.className='ss-word'+(used?' placed':'');wd.textContent=w;
+    if(!used)wd.onclick=()=>{G.ss.assembled.push(w);renderSSAssembled();renderSSWords();};
+    el.appendChild(wd);
+  });
+}
+function ssClear(){G.ss.assembled=[];renderSSAssembled();renderSSWords();}
+function ssCheck(){
+  const d=SS_ALL[G.ss.idx];
+  const ok=G.ss.assembled.join(' ')===d.words.join(' ');
+  const fb=document.getElementById('ss-fb');
+  if(ok){G.ss.score++;document.getElementById('ss-score').textContent=G.ss.score;fb.className='fb fgood pop';fb.textContent='✅ Perfecte!';}
+  else{fb.className='fb fbad';fb.textContent=`❌ Era: "${d.words.join(' ')}"`;(G.errors.sortwords=G.errors.sortwords||[]).push({q:'Definició',a:d.words.join(' ')});}
+  G.ss.idx++;setTimeout(renderSS,1800);
+}
+
+// ============================= MASTERY =============================
+function buildMastery(){
+  const done=Object.values(G.done).filter(Boolean).length;
+  const scores=Object.values(G.scores).filter(v=>v>0);
+  const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+  const total=Object.values(G.scores).reduce((a,b)=>a+b,0);
+  document.getElementById('mas-title').textContent=done>=(GAME_LIST.length)?'Alyson ha dominat el Tema 1! 🎓':'Progrés d\'Alyson';
+  document.getElementById('mas-sub').textContent=`Has completat ${done}/${GAME_LIST.length+1} activitats`;
+  document.getElementById('mas-grid').innerHTML=`
+    <div class="mas-s"><div class="mas-sv" style="color:var(--pu2)">${done}/${GAME_LIST.length+1}</div><div class="mas-sl">Completats</div></div>
+    <div class="mas-s"><div class="mas-sv" style="color:var(--go2)">${G.xp}</div><div class="mas-sl">XP Total</div></div>
+    <div class="mas-s"><div class="mas-sv" style="color:var(--gr2)">${avg}%</div><div class="mas-sl">Mitjana</div></div>
+    <div class="mas-s"><div class="mas-sv" style="color:var(--ro2)">${G.streak}🔥</div><div class="mas-sl">Racha dies</div></div>
+  `;
+  // topic mastery
+  const tmRows=document.getElementById('tm-rows');tmRows.innerHTML='';
+  const topicScores={};
+  Object.keys(TOPICS_MAP).forEach(topic=>{
+    const idxs=TOPICS_MAP[topic];
+    let score=0,count=0;
+    Object.keys(G.srsData).forEach(ri=>{
+      if(idxs.includes(parseInt(ri))){const d=G.srsData[ri];score+=Math.min(100,(d.ease||2.5)/4*100);count++;}
+    });
+    topicScores[topic]=count>0?Math.round(score/count):0;
+    const pct=topicScores[topic];
+    tmRows.innerHTML+=`<div class="tm-row">
+      <div class="tm-label">${topic}</div>
+      <div class="tm-bar"><div class="tm-fill" style="width:${pct}%"></div></div>
+      <div class="tm-pct">${pct}%</div>
+    </div>`;
+  });
+  // weaknesses
+  const allErrs=[];
+  Object.values(G.errors).forEach(e=>{if(Array.isArray(e))allErrs.push(...e);});
+  const wb=document.getElementById('weak-box');
+  if(allErrs.length>0){
+    wb.style.display='block';
+    document.getElementById('weak-items').innerHTML=allErrs.slice(0,6).map(e=>`<div class="wb-item">❓ ${e.q}<br><span style="color:var(--gr2);font-weight:700">✅ ${e.a}</span></div>`).join('');
+  } else wb.style.display='none';
+  if(done>=GAME_LIST.length)launchConfetti();
+}
+
+// ============================= CONFETTI =============================
+function launchConfetti(){
+  const w=document.getElementById('confetti');w.innerHTML='';
+  const cols=['#8b5cf6','#f43f5e','#06b6d4','#f59e0b','#10b981','#f97316'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}%;top:-8px;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      width:${5+Math.random()*10}px;height:${5+Math.random()*10}px;
+      border-radius:${Math.random()>.5?'50%':'3px'};
+      animation-duration:${1.6+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s;`;
+    w.appendChild(el);
+  }
+  setTimeout(()=>w.innerHTML='',5000);
+}
+
+// ============================= INIT =============================
+load();
+updateHome();
+</script>
+</body>
+</html>
